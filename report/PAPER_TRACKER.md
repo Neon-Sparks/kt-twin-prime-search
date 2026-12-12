@@ -189,8 +189,8 @@ Facts from `CHANGELOG.md`, `TESTS.md`, `LOG.md`, `research/spiral_cm_proof.md`, 
   made a true check at every size; sieve depth by cost; the proof re-check on threads; `--device auto` by a measured
   comparison for the eleven newer kinds (independently reviewed, faults fixed); the card's check and trial on the
   path the hunt's tests take; a start-up timing bounded at any size (a test's time estimated from part of it above
-  2 s). None of these is timed in a recorded test; T58 and T59 are
-  registered and not run, T60 (the proof's time) too.
+  2 s). T58 to T60 (run 12 Dec 2026) time parts of these; results in
+  `TESTS.md`.
 - **0.7.0 (facts):**
   - The card runs the Fermat tests of `cyclo-minus` and of both numbers of `cyclo` (a third fold of the base path:
     b^(2^n) = b^(2^(n−1)) + 1 modulo the −1 number), n = 11 to 23, b below 2^31 except b = 3 at every n, b = 4 from n = 19 and

@@ -15,18 +15,18 @@ say 0.8.0 where they mean this version. The versions after it are numbered 1.1, 
     132.4 s (2.7 and 3.3 times as fast; T60).
   - Small hunts of the base kinds: a card hunt of 40 tests of `cyclo-minus` at 8,800 digits takes 4 s in place of
     255 s (sieve 0.2 s in place of 106 s, start-up 0.4 s in place of 21 s); the same on the processor 57 s in
-    place of 245 s. A whole-range control of `gfermat` is 21% faster and one of `gmult` the same; **one of
+    place of 245 s. A whole-range control of `gfermat` takes 21% less time and one of `gmult` the same; **one of
     `roof` is 12% slower** (4.6 s against 4.1 s): on the processor the cost rule stops the sieve a little early
     (T58).
-  - **A run of K·2^m ± 1 on the card capped with `--max-tests` got slower:** the deeper sieve of the whole window
-    took 706 s in place of 136 s before 300 tests at 5,000 digits. The depth rule of these kinds does not weigh
+  - **A run of K·2^m ± 1 on the card capped with `--max-tests` got slower:** a run of 300 tests at 5,000 digits took
+    706 s in place of 136 s, nearly all of it the deeper sieve of the whole window (701 s against 131 s). The depth rule of these kinds does not weigh
     `--max-tests`; give such a short run a `--depth` (T58).
   - Where the card overtakes the processor here: `roof` and `gspiral` between 2,000 and 5,000 digits (at 10,000
     digits the card makes 5.3 and 12.0 times the processor's rate); `gfermat` at n = 11 is 3.0 to 7.5 times faster
-    on the card from 6,800 digits (T59).
+    on the card at 6,761 to 9,973 digits (T59).
   - **`--device auto` took the faster device at eleven of twelve sizes tried.** At `gspiral` of 2,000 digits it
     took the card, which was half as fast as the processor in the hunt. The card's short trial overstates what
-    the card makes in a hunt of the sparse and spiral kinds, by 1.6 to 9 times at the sizes tried; near the
+    the card makes in a hunt of `roof` and `gspiral`, by 1.6 to 9 times at the sizes tried; near the
     crossing size, `--device cpu` or `--device gpu` can be given. The comparison costs 0.2 to 15 s at the start
     of a new hunt (T59).
 

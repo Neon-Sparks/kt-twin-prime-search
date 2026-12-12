@@ -33,7 +33,7 @@ automatically on Windows and Linux, and its fastest arithmetic on the processor 
 
 ## Install
 
-Ready-made downloads (the newest is 1.0.0, the first full release; 0.2.0 to 0.7.0 were pre-releases), are on the
+Ready-made downloads (the newest is 1.0.0, the first full release; 0.2.0 to 0.7.0 were pre-releases) are on the
 [Releases page](https://github.com/Neon-Sparks/kt-twin-prime-search/releases): an installer and a zip for
 Windows, a tar.gz for Linux, and a file with the SHA-256 of each. The Windows installer adds a Start-menu entry
 **kt** that opens the window, and **kt command line** for typed commands. The
@@ -163,11 +163,11 @@ shutdown, and a launcher without a console window (on Windows a console window s
   the processor's records of the same 4,096 tests (677 for bi-twins) were equal in every count. `kt` also
   called 14 known primes prime (up to 34,547 digits) and proved three known twins of 18,075 to 24,099 digits.
   The card was shared with other work during T56, so its rates are rough and are not quoted here; no whole
-  hunt of a kind other than twin was run above 5,000 digits.
+  hunt of a kind other than twin was run above 5,000 digits in T56.
 - **The eleven newer kinds** (0.4.0 and 0.5.0): checked in the program's own tests at small sizes, where their
   hunts find exactly the primes a plain count with GMP finds (for the spiral kinds: proved, or on the lines the
-  proof cannot reach recorded as "not proved") and the program's own checked test gives GMP's verdicts. No
-  recorded test has timed them yet. A spiral proof costs about forty tests of the same size in short trials; not
+  proof cannot reach recorded as "not proved") and the program's own checked test gives GMP's verdicts. T58 and T59 (12 Dec 2026, `TESTS.md`) timed small
+  hunts of `gfermat`, `cyclo-minus`, `cyclo`, `roof`, `gmult` and `gspiral` up to 10,000 digits on one PC; the other kinds and larger sizes are not timed. A spiral proof costs about forty tests of the same size in short trials; not
   yet measured in a recorded test.
 - **What is not shown:** only one card was measured, and `kt` has not been compared with another program that
   runs on a graphics card. No whole hunt was timed above 500,000 digits: the card's squarings at 1,000,000

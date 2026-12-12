@@ -1362,7 +1362,7 @@ records hold 24) hunts with given ranges, each used up: 201 finds (212 members),
 ### 12 Dec 2026 (evening): T58, T59 and T60 run; released as 1.0.0
 
 - **The author's decision (12 Dec 2026):** the build prepared as 0.8.0 is published as release 1.0.0, a full
-  release, merged into `main`; the steps after it are numbered 1.1, 1.2 and so on; work then waits for his word.
+  release, merged into `main`; the steps after it are numbered 1.1, 1.2 and so on; work then waits for the author's word.
   Entries above and `TESTS.md` say 0.8.0 where they mean this version.
 - **T60 (proof time): both predictions held.** `kt prove` of a `cyclo-minus` prime: 112.8 s to 41.8 s at 8,816
   digits and 132.4 s to 39.9 s at 9,814 digits (2.7 and 3.3 times as fast); every certificate passed both checkers.

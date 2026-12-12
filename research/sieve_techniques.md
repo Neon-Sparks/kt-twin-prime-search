@@ -578,7 +578,7 @@ measurements of the build as it now is. T58 is the recorded comparison.
 
 ## 8. Looked at (12 Dec 2026): product and remainder trees for the small-prime sieve
 
-Asked by the author, from a suggestion made to him. Not built; nothing measured here.
+Asked by the author, from a suggestion received. Not built; nothing measured here.
 
 - **What.** For one large number N and many small primes, build the tree of products of the primes once, reduce N
   modulo the root, then modulo each child down to the leaves; the leaves are N mod p for every p. A known technique

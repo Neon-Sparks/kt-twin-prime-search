@@ -220,7 +220,7 @@ the card cannot run the hunt or the processor is measurably faster for it:
 
 The measurement costs time at the start of a new hunt: 0.2 to 15 seconds in the recorded test T59, which is a large
 share of a hunt of a minute and nothing of a long one. In that test the card's trial gave a higher rate than the
-card then made in the hunt (for the sparse and spiral kinds 1.6 to 9 times higher), so close to the size where the
+card then made in the hunt (for `roof` and `gspiral` 1.6 to 9 times higher), so close to the size where the
 two devices are equal `auto` can take the card when the processor would be faster; it did so at one size of twelve.
 
 One line says the choice, both rates and why (`--device auto: the hunt runs on the graphics card …: …` or
@@ -563,7 +563,7 @@ own checked test gives GMP's verdicts, and the certificates pass the separate ch
 tests also check that the proof is made exactly where the rule of the lines above allows, that no composite gets
 a certificate, that forged and spoiled certificates are refused, and that the program, the separate checker and
 an independent prototype agree on several hundred primes of each kind. None of them has been run at large
-sizes, so this guide gives no speeds for them. No recorded test has timed them yet.
+sizes, so this guide gives no speeds for them. T58 and T59 (12 Dec 2026, `TESTS.md`) timed small hunts of `gfermat`, `cyclo-minus`, `cyclo`, `roof`, `gmult` and `gspiral` up to 10,000 digits on one PC; the other kinds and larger sizes are not timed.
 
 ## First run on the command line
 
@@ -675,8 +675,8 @@ The figures below are the measured ones in the repository (`TESTS.md`, `README.m
 **one PC**: an Intel i5-11400F processor (6 cores, 12 threads, 65 W) and an NVIDIA GeForce RTX 4070 graphics
 card. Other hardware will differ, in either direction. They are for **twins**; the other kinds need more or
 fewer tests per find (see [Kinds of prime](#kinds-of-prime)), and `kt estimate` or the window's **Before you
-start** gives the figure for a kind and size. For the eleven kinds of the other three families no speed has
-been measured in a recorded test yet, so there are no figures for them here; `kt estimate` measures one on your
+start** gives the figure for a kind and size. For the eleven kinds of the other three families only small hunts of six kinds up to 10,000 digits have been
+timed in a recorded test (T58 and T59), so there are no figures for them here; `kt estimate` measures one on your
 own PC (except for the spiral kinds, which it does not estimate).
 
 Finds come by chance. The wait for one can be a small part of the expected time, or several times it.
@@ -842,7 +842,7 @@ How the hunt runs (both modes):
 | `--twins` *n* | For kind twin (and cyclo): the same as `--finds`. At least 1. | as `--finds` |
 | `--primes` *n* | For the kinds of single primes (riesel, proth, gfermat, cyclo-plus, cyclo-minus, roof, gm-norm, em-norm and the four spiral kinds): the same as `--finds`. | as `--finds` |
 | `--minutes M` | Stop after M minutes of this session, counted from its start; a new tag's timing and sieve are included. A begun batch is finished first; on the card from 200,000 digits it is saved at its next passed check instead. | none |
-| `--max-tests` *n* | Stop after exactly this many tests of the first number of each group, in total (for twins the −1 tests). The tests of the other numbers are not counted. For K·2^m ± 1, `--depth auto` does not weigh this cap and sieves as for the whole window (706 s before 300 tests at 5,000 digits on the card in T58): give a short capped run of these kinds a `--depth`. | none |
+| `--max-tests` *n* | Stop after exactly this many tests of the first number of each group, in total (for twins the −1 tests). The tests of the other numbers are not counted. For K·2^m ± 1, `--depth auto` does not weigh this cap and sieves as for the whole window (in T58 a run of 300 tests at 5,000 digits on the card took 706 s, 701 s of it sieving): give a short capped run of these kinds a `--depth`. | none |
 | `--device auto`, `cpu` or `gpu` | Where the tests of the first number run. The proofs run on the processor; so do the tests of the other numbers, except for the powers of a base. **auto**: the graphics card where one is found, the hunt is one it can run, it passes its check and it makes more tests per second in its batch trial than the processor in its load trial; otherwise the processor, and one line says why. The two are compared only where the processor's load trial runs; where it does not (for example with `--threads` or `KT_SIMD` set), auto takes the card. **cpu**: the processor. **gpu**: the card `--card` names, for record hunts in the checked order inside the card's table (5,000 to about 75.7 million digits, K below 2^47); no card, or a failed check, is an error. The device may change when a tag is resumed. `gfermat`, `cyclo-plus`, `cyclo-minus` and `cyclo`: gpu runs the Fermat tests of their numbers on the card at n = 11 to 23 inside its limits on b ([the card's test for the powers of a base](#the-cards-test-for-the-powers-of-a-base)). The sparse and spiral kinds: gpu runs the powers of their tests on the card, on a path made for the form where its proved bound allows and on the general engine otherwise ([the graphics card](#the-graphics-card)), refused when the window has a number above its largest one, when the window has no number for the card to test, or when the card fails its check against GMP before the hunt. For these eleven kinds auto measures the processor (one test on each of the hunt's threads at once) and the card's short trial and takes the faster, the card when it makes at least 90% of the processor's rate; a resumed tag keeps the device of its last session ([`--device auto` for the newer kinds](#--device-auto-for-the-newer-kinds)). | auto |
 | `--card N` | With `--device gpu` or `auto`: the card's number in `kt devices`. A number with no card is an error. | 0 |
 | `--threads T` | Worker threads. Setting it switches the load trial off. | all logical processors |
@@ -1384,8 +1384,8 @@ AVX-512, or AVX2 with FMA.
   test of it (T59, one PC, 300 to 10,000 digits) the card overtook the processor between 2,000 and 5,000 digits for
   `roof` and `gspiral`, and `auto` took the faster device at eleven of twelve sizes; at `gspiral` of 2,000 digits it
   took the card, which was half as fast in the hunt, because the card's short trial overstates what the card makes
-  in a hunt of these kinds. Near that size `--device cpu` or `--device gpu` can be given. Their speed above 10,000
-  digits has not been measured in a recorded test. From 1.0.0 their sieve depth comes from the measured cost of a test, as for K·2^m ± 1, and `kt estimate`
+  in a hunt of these kinds. Near that size `--device cpu` or `--device gpu` can be given. The other kinds on the card against the
+  processor, and every kind above 10,000 digits, have not been measured in a recorded test. From 1.0.0 their sieve depth comes from the measured cost of a test, as for K·2^m ± 1, and `kt estimate`
   (without `--depth`) runs the hunt's own first sieve and cost rule with the test time from its rate (threads /
   rate, given or measured), so it sieves for as long as that hunt would; its `depth_rule` says so. With `--no-trial`
   and no `--rate` there is no test time, and the estimate takes the fixed rule of 0.7.0 (2^20 × (D/100)²) and says

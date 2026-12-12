@@ -924,12 +924,14 @@ of arithmetic; the rates of Section 4 are.
   check built in, and its figures leave out everything a hunt does around the squarings. Section 5.10 says what
   has been built on the card since.
 - **The twenty kinds** (Section 5.10). T56 and T57 are correctness tests and all short; T57 ran the eleven newer
-  kinds on the processor only, to 5,248 digits in hunts and 36,725 in one proof. No recorded test has timed these
-  kinds, the card's test for the powers of a base, or the new sieves. Whole tests on the card are compared with GMP
+  kinds on the processor only, to 5,248 digits in hunts and 36,725 in one proof. No recorded test reported in this
+  paper has timed these kinds, the card's test for the powers of a base, or the new sieves (T58 and T59 of 12
+  December 2026, in `TESTS.md`, time small hunts of six of them up to 10,000 digits; not yet reported here). Whole tests on the card are compared with GMP
   up to n = 16 only (n = 13 for the −1 number); no whole test above n = 16 has finished. The 63 spiral finds of T57 have no independent proof
   program on this PC: they are confirmed as probable primes by PFGW and gmpy2, and their certificates by the two
   checkers. The spiral numbers have no checked rule for how often they are prime. The card's tests of
-  the sparse and spiral kinds (development version) are compared with GMP in short tests only and are not timed.
+  the sparse and spiral kinds (version 1.0.0) are compared with GMP in short tests, and timed only in T59, which
+  this paper does not yet report.
 - **The model is a working assumption.** That a sieved candidate is prime with the probability the
   Bateman–Horn heuristic gives is not proven. The counts agree with it (pooled z = +0.02 for −1 primes in T34),
   which supports it at these sizes and does not prove it.
@@ -994,8 +996,8 @@ noted):
    the sparse kinds and three spiral kinds, and a short measured trial on each machine that chooses between the card
    and the processor. `cyclo-minus` and the −1 number of `cyclo` were done in 0.7.0. T58 to T60 (`TESTS.md`) time
    parts of it; their results are not yet in this paper.
-9. **Recorded tests that are missing:** the speed of the eleven kinds; the card's test for the powers of a base,
-   against the processor and with a whole test above n = 16 (above n = 13 for the −1 number); the new sieves; the cost of the spiral proof; and a
+9. **Recorded tests that are missing:** the speed of the eleven kinds above 10,000 digits and of the five that
+   T58 and T59 did not time; the card's test for the powers of a base with a whole test above n = 16 (above n = 13 for the −1 number); the new sieves; the cost of the spiral proof; and a
    check of a rule for how often the spiral numbers are prime.
 10. **A second proof program for the spiral finds,** and the kinds at larger sizes.
 
