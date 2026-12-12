@@ -25,7 +25,7 @@
 //! test). A candidate whose N equals q is never cleared. Where the law is one progression (all but `gmult`) only its
 //! primes are generated ([`crate::primes::Progression`]), and the classes come by Montgomery arithmetic without a
 //! list ([`SpiralKind::for_each_a_class`]). Bounds up to 2^62 are taken, in bounded memory
-//! (see [`crate::primes`]); deeper ones are refused. **Depth rule** (0.8.0): `--depth auto` is the cost rule of
+//! (see [`crate::primes`]); deeper ones are refused. **Depth rule** (1.0.0): `--depth auto` is the cost rule of
 //! [`crate::costdepth`]; the survivors are modelled by Mertens's product above the factor law's modulus
 //! ([`survivor_model`]). The fixed rule of 0.7.0 ([`auto_depth`]) stays for old records.
 //!
@@ -331,7 +331,7 @@ pub fn plan_spiral(t: &Target, spec: &SpiralSpec) -> Result<SpiralPlan> {
     Ok(plan)
 }
 
-/// The fixed rule of `--depth auto` before 0.8.0: the base family's, 2^20·(D/100)² within [2^20, 2^62].
+/// The fixed rule of `--depth auto` before 1.0.0: the base family's, 2^20·(D/100)² within [2^20, 2^62].
 pub fn auto_depth(digits: u64) -> u64 {
     crate::basehunt::auto_depth(digits)
 }
@@ -345,7 +345,7 @@ pub fn survivor_model(kind: &SpiralKind, l: u32, b: u64) -> f64 {
     1.0 / crate::kind::sparse::inverse_product(b.max(floor))
 }
 
-/// The fixed rule in words, as records written before 0.8.0 have it.
+/// The fixed rule in words, as records written before 1.0.0 have it.
 pub const AUTO_DEPTH_RULE: &str = "fixed rule of the spiral family: B = 2^20 x (D/100)^2 within [2^20, 2^62], D the \
 digits of the window's first candidate; every window sieved to the first window's depth";
 
@@ -1030,7 +1030,7 @@ pub(crate) fn hunt_spiral_locked(
         let timed = time_tests_timed(&plan);
         let (t_samples, t_test, t_estimated) = (timed.samples.clone(), timed.seconds(), timed.estimate.is_some());
         say(&format!("[{}] t_test = {t_test:.6} s ({}, GMP probable-prime test)", cfg.tag, timed.words()));
-        // V of the cost rule (0.8.0): on a card its trial's wall seconds per test times the threads, else GMP's. The
+        // V of the cost rule (1.0.0): on a card its trial's wall seconds per test times the threads, else GMP's. The
         // tests per find of a target: the progress line's rule of thumb at the predicted survivors.
         let rate = card.and(cfg.device_report.as_ref()).map(|r| r.tests_per_second).filter(|r| *r > 0.0 && r.is_finite());
         let model_at = |b: u64| survivor_model(kind, plan.l, b);

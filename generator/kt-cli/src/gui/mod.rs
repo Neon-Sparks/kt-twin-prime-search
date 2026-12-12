@@ -370,11 +370,11 @@ pub(crate) fn estimate_plan(v: &Value, rates: &[rates::Rate], today: &str) -> Re
         return Err(e.message.clone());
     }
     let power2 = kind.power2().is_some();
-    // From 0.8.0 the sparse kinds too are estimated on the card when it is asked for (their tests on its general
+    // From 1.0.0 the sparse kinds too are estimated on the card when it is asked for (their tests on its general
     // engine).
     let asked = v["device"].as_str().unwrap_or("auto");
     let base_card = (kind.base().is_some() || kind.sparse().is_some()) && kind.devices().contains(&"gpu") && asked != "cpu";
-    // 0.8.0: Automatic is measured on both devices for these kinds too, as `kt hunt` decides it.
+    // 1.0.0: Automatic is measured on both devices for these kinds too, as `kt hunt` decides it.
     let device = if power2 { asked } else if base_card && asked == "gpu" { "gpu" } else if base_card { "auto" } else { "cpu" };
     let card = v["card"].as_u64().unwrap_or(0);
     let key = rates::rate_key(kind);
@@ -1285,7 +1285,7 @@ mod tests {
             let p = estimate_plan(&m, &[], "2026-12-11").unwrap().unwrap();
             assert_eq!((p.basis, p.keep), ("measured", Some((key, 1000))), "{kind}");
             assert!(!p.args.contains(&"--rate".to_string()));
-            // 0.8.0: Automatic is measured on both devices, as a hunt decides it.
+            // 1.0.0: Automatic is measured on both devices, as a hunt decides it.
             let at = p.args.iter().position(|a| a == "--device").unwrap();
             assert_eq!(p.args[at + 1], "auto", "{kind}");
             parses(&p.args);

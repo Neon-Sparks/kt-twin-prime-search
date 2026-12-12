@@ -663,7 +663,7 @@ pub fn estimate(ask: &EstimateAsk, say: &mut dyn FnMut(String)) -> Result<Value,
                     t
                 }
             };
-            // 0.8.0: on the card the rule weighs a removal at its seconds per test times the threads, as the hunt does.
+            // 1.0.0: on the card the rule weighs a removal at its seconds per test times the threads, as the hunt does.
             let t_rule = if device == "gpu" { t * threads as f64 } else { t };
             let p = search::predict_depth(&ask.target, ask.kind, threads, t_rule, need)?;
             say(format!(
@@ -763,7 +763,7 @@ pub fn estimate_base(ask: &BaseEstimateAsk, say: &mut dyn FnMut(String)) -> Resu
     }
     let plan = kt_core::basehunt::plan_base(&ask.target, &ask.spec)?;
     let threads = ask.threads.unwrap_or_else(|| std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1));
-    // 0.8.0: `--device auto` measures both devices (the processor as below) and estimates on the one a hunt would take.
+    // 1.0.0: `--device auto` measures both devices (the processor as below) and estimates on the one a hunt would take.
     if ask.device == "auto" && ask.rate.is_none() && ask.trial {
         // The processor timed once, its path by the hunt's own rule ([`kt_core::basehunt::processor_path`]); the
         // estimate on the processor takes that time (threads / it, as a hunt's cost rule weighs it).
@@ -849,7 +849,7 @@ pub fn estimate_base(ask: &BaseEstimateAsk, say: &mut dyn FnMut(String)) -> Resu
     }))
 }
 
-/// The depth of a base-family estimate: given; else (0.8.0) the hunt's own first sieve and cost rule
+/// The depth of a base-family estimate: given; else (1.0.0) the hunt's own first sieve and cost rule
 /// ([`kt_core::basehunt::sieve_first_window`]) with V = threads / rate, a test's time in thread-seconds on the
 /// processor (the single-thread time) and on the card (its seconds per test times the threads) alike; with no rate,
 /// the fixed rule of 0.7.0. Returns the depth, its source and the rule's text (null unless the cost rule ran).
@@ -1146,7 +1146,7 @@ pub fn trial_words(whole: bool) -> &'static str {
 pub fn estimate_sparse(ask: &SparseEstimateAsk, say: &mut dyn FnMut(String)) -> Result<Value, String> {
     let kind = ask.spec.kind;
     let plan = kt_core::sparsehunt::plan_sparse(&ask.target, &ask.spec)?;
-    // 0.8.0: `--device auto` measures both devices and estimates on the one a hunt would take.
+    // 1.0.0: `--device auto` measures both devices and estimates on the one a hunt would take.
     if ask.device == "auto" && ask.rate.is_none() && ask.trial {
         let threads = ask.threads.unwrap_or_else(|| std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1));
         // Compared as a hunt compares them: the processor on the window's largest numbers, the size of the card's
@@ -1221,7 +1221,7 @@ pub fn estimate_sparse(ask: &SparseEstimateAsk, say: &mut dyn FnMut(String)) -> 
             (Some(threads as f64 / t), Some(timed.source()), Some(t))
         }
     };
-    // 0.8.0: the hunt's own first sieve and cost rule, V = threads / rate (see `base_estimate_depth`).
+    // 1.0.0: the hunt's own first sieve and cost rule, V = threads / rate (see `base_estimate_depth`).
     let (depth, depth_source, depth_rule) = match (ask.depth, rate) {
         (Some(b), _) => (b, "given", Value::Null),
         (None, Some(r)) => {
@@ -1315,7 +1315,7 @@ pub fn estimate_spiral(ask: &SpiralEstimateAsk, say: &mut dyn FnMut(String)) -> 
     let mut card_rate_source = Value::Null;
     let mut device_name = Value::Null;
     let mut choice = Value::Null;
-    // 0.8.0: `--device auto` measures both devices and names the one a hunt would take (still no time per find).
+    // 1.0.0: `--device auto` measures both devices and names the one a hunt would take (still no time per find).
     if device == "auto" && trial {
         // As a hunt compares them: the processor on the window's largest numbers (the size of the card's trial),
         // the hunt's threads and the hunt's work rule.

@@ -1,0 +1,1817 @@
+{
+ "test": "T58",
+ "old": "kt 0.7.0",
+ "new": "kt 0.7.0 (branch build)",
+ "commands": {
+  "c1": {
+   "args": [
+    "--kind",
+    "cyclo-minus",
+    "--n",
+    "11",
+    "--b-lo",
+    "20000",
+    "--b-hi",
+    "20400",
+    "--device",
+    "gpu",
+    "--finds",
+    "none",
+    "--max-tests",
+    "40"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     8136790481,
+     8136790481,
+     8136790481
+    ],
+    "survivors": [
+     44,
+     44,
+     44
+    ],
+    "sieve_seconds": [
+     105.826,
+     106.9308,
+     106.0626
+    ],
+    "startup_seconds": [
+     21.023,
+     20.794,
+     20.839
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     128.0325775,
+     128.0125365,
+     127.9576968
+    ],
+    "wall_seconds": [
+     255.007,
+     255.91,
+     254.978
+    ],
+    "proof_seconds": [
+     112.695,
+     112.558,
+     112.626
+    ],
+    "wall_less_proofs": [
+     142.312,
+     143.352,
+     142.352
+    ],
+    "median_wall": 255.007,
+    "median_wall_less_proofs": 142.352,
+    "median_sieve": 106.0626,
+    "median_startup": 20.839,
+    "median_test_seconds": 128.0125,
+    "finds": [
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     8388608,
+     8388608,
+     8388608
+    ],
+    "survivors": [
+     62,
+     62,
+     62
+    ],
+    "sieve_seconds": [
+     0.2339,
+     0.2246,
+     0.2332
+    ],
+    "startup_seconds": [
+     0.353,
+     0.352,
+     0.341
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     2.280481,
+     2.2882876,
+     41.1249265
+    ],
+    "wall_seconds": [
+     4.055,
+     3.945,
+     42.888
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     41.795
+    ],
+    "wall_less_proofs": [
+     4.055,
+     3.945,
+     1.093
+    ],
+    "median_wall": 4.055,
+    "median_wall_less_proofs": 3.945,
+    "median_sieve": 0.2332,
+    "median_startup": 0.352,
+    "median_test_seconds": 2.2883,
+    "finds": [
+     [],
+     [],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    false,
+    false,
+    true
+   ],
+   "new_over_old_wall": 0.0159,
+   "new_over_old_wall_less_proofs": 0.0277
+  },
+  "c2": {
+   "args": [
+    "--kind",
+    "cyclo",
+    "--n",
+    "11",
+    "--b-lo",
+    "20000",
+    "--b-hi",
+    "21000",
+    "--device",
+    "gpu",
+    "--max-tests",
+    "40",
+    "--depth",
+    "4000000"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     4000000,
+     4000000,
+     4000000
+    ],
+    "survivors": [
+     94,
+     94,
+     94
+    ],
+    "sieve_seconds": [
+     0.0715,
+     0.0695,
+     0.071
+    ],
+    "startup_seconds": [
+     34.981,
+     19.661,
+     35.057
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     30.2078462,
+     15.9049746,
+     30.194129
+    ],
+    "wall_seconds": [
+     65.468,
+     35.762,
+     65.534
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     65.468,
+     35.762,
+     65.534
+    ],
+    "median_wall": 65.468,
+    "median_wall_less_proofs": 65.468,
+    "median_sieve": 0.071,
+    "median_startup": 34.981,
+    "median_test_seconds": 30.1941,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     4000000,
+     4000000,
+     4000000
+    ],
+    "survivors": [
+     94,
+     94,
+     94
+    ],
+    "sieve_seconds": [
+     0.0763,
+     0.0697,
+     0.0694
+    ],
+    "startup_seconds": [
+     0.386,
+     0.426,
+     0.371
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     2.148625,
+     2.1494837,
+     2.1469416
+    ],
+    "wall_seconds": [
+     2.78,
+     2.858,
+     2.771
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     2.78,
+     2.858,
+     2.771
+    ],
+    "median_wall": 2.78,
+    "median_wall_less_proofs": 2.78,
+    "median_sieve": 0.0697,
+    "median_startup": 0.386,
+    "median_test_seconds": 2.1486,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 0.0425,
+   "new_over_old_wall_less_proofs": 0.0425
+  },
+  "c3": {
+   "args": [
+    "--kind",
+    "cyclo-minus",
+    "--n",
+    "11",
+    "--b-lo",
+    "20000",
+    "--b-hi",
+    "20400",
+    "--device",
+    "cpu",
+    "--finds",
+    "none",
+    "--max-tests",
+    "40"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     8136790481,
+     8136790481,
+     8136790481
+    ],
+    "survivors": [
+     44,
+     44,
+     44
+    ],
+    "sieve_seconds": [
+     108.1634,
+     109.3969,
+     109.4036
+    ],
+    "startup_seconds": [
+     7.518,
+     7.53,
+     7.53
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     126.2650429,
+     128.0875674,
+     130.5252802
+    ],
+    "wall_seconds": [
+     242.046,
+     245.111,
+     247.516
+    ],
+    "proof_seconds": [
+     112.516,
+     112.526,
+     112.798
+    ],
+    "wall_less_proofs": [
+     129.53,
+     132.585,
+     134.718
+    ],
+    "median_wall": 245.111,
+    "median_wall_less_proofs": 132.585,
+    "median_sieve": 109.3969,
+    "median_startup": 7.53,
+    "median_test_seconds": 128.0876,
+    "finds": [
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     33554432,
+     33554432,
+     33554432
+    ],
+    "survivors": [
+     60,
+     60,
+     60
+    ],
+    "sieve_seconds": [
+     0.5541,
+     0.575,
+     0.5511
+    ],
+    "startup_seconds": [
+     0.744,
+     0.749,
+     0.745
+    ],
+    "tests_first": [
+     40,
+     40,
+     40
+    ],
+    "test_seconds": [
+     54.3949099,
+     19.7504922,
+     59.1792102
+    ],
+    "wall_seconds": [
+     57.089,
+     22.46,
+     61.909
+    ],
+    "proof_seconds": [
+     41.932,
+     0.0,
+     41.987
+    ],
+    "wall_less_proofs": [
+     15.157,
+     22.46,
+     19.922
+    ],
+    "median_wall": 57.089,
+    "median_wall_less_proofs": 19.922,
+    "median_sieve": 0.5541,
+    "median_startup": 0.745,
+    "median_test_seconds": 54.3949,
+    "finds": [
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ],
+     [],
+     [
+      [
+       "20165",
+       11,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    false,
+    true
+   ],
+   "new_over_old_wall": 0.2329,
+   "new_over_old_wall_less_proofs": 0.1503
+  },
+  "c4_gfermat": {
+   "args": [
+    "--kind",
+    "gfermat",
+    "--n",
+    "8",
+    "--b-lo",
+    "64700000",
+    "--b-hi",
+    "64704000",
+    "--device",
+    "cpu",
+    "--finds",
+    "none"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     419430400,
+     419430400,
+     419430400
+    ],
+    "survivors": [
+     842,
+     842,
+     842
+    ],
+    "sieve_seconds": [
+     0.0341,
+     0.0304,
+     0.0324
+    ],
+    "startup_seconds": [
+     0.199,
+     0.2,
+     0.199
+    ],
+    "tests_first": [
+     842,
+     842,
+     842
+    ],
+    "test_seconds": [
+     14.5234987,
+     13.9271841,
+     13.5404033
+    ],
+    "wall_seconds": [
+     14.816,
+     14.205,
+     13.801
+    ],
+    "proof_seconds": [
+     4.626,
+     4.656,
+     4.634
+    ],
+    "wall_less_proofs": [
+     10.19,
+     9.549,
+     9.167
+    ],
+    "median_wall": 14.205,
+    "median_wall_less_proofs": 9.549,
+    "median_sieve": 0.0324,
+    "median_startup": 0.199,
+    "median_test_seconds": 13.9272,
+    "finds": [
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ],
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ],
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     2147483648,
+     2147483648,
+     2147483648
+    ],
+    "survivors": [
+     779,
+     779,
+     779
+    ],
+    "sieve_seconds": [
+     0.236,
+     0.2349,
+     0.2372
+    ],
+    "startup_seconds": [
+     0.244,
+     0.246,
+     0.238
+    ],
+    "tests_first": [
+     779,
+     779,
+     779
+    ],
+    "test_seconds": [
+     10.1543971,
+     11.7877369,
+     10.0958773
+    ],
+    "wall_seconds": [
+     11.194,
+     12.894,
+     11.191
+    ],
+    "proof_seconds": [
+     2.53,
+     2.552,
+     2.482
+    ],
+    "wall_less_proofs": [
+     8.664,
+     10.342,
+     8.709
+    ],
+    "median_wall": 11.194,
+    "median_wall_less_proofs": 8.709,
+    "median_sieve": 0.236,
+    "median_startup": 0.244,
+    "median_test_seconds": 10.1544,
+    "finds": [
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ],
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ],
+     [
+      [
+       "64700268",
+       8,
+       null
+      ],
+      [
+       "64700836",
+       8,
+       null
+      ],
+      [
+       "64701358",
+       8,
+       null
+      ],
+      [
+       "64701972",
+       8,
+       null
+      ],
+      [
+       "64702230",
+       8,
+       null
+      ],
+      [
+       "64703074",
+       8,
+       null
+      ],
+      [
+       "64703654",
+       8,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 0.788,
+   "new_over_old_wall_less_proofs": 0.912
+  },
+  "c4_roof": {
+   "args": [
+    "--kind",
+    "roof",
+    "--m",
+    "2490",
+    "--k-lo",
+    "2379852357570600000",
+    "--k-hi",
+    "2379852357570618000",
+    "--device",
+    "cpu",
+    "--finds",
+    "none"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     235929600,
+     235929600,
+     235929600
+    ],
+    "survivors": [
+     551,
+     551,
+     551
+    ],
+    "sieve_seconds": [
+     0.2047,
+     0.2158,
+     0.2035
+    ],
+    "startup_seconds": [
+     0.116,
+     0.115,
+     0.116
+    ],
+    "tests_first": [
+     551,
+     551,
+     551
+    ],
+    "test_seconds": [
+     3.7055925,
+     3.7566542,
+     3.7570529
+    ],
+    "wall_seconds": [
+     4.047,
+     4.149,
+     4.142
+    ],
+    "proof_seconds": [
+     0.683,
+     0.679,
+     0.697
+    ],
+    "wall_less_proofs": [
+     3.364,
+     3.47,
+     3.445
+    ],
+    "median_wall": 4.142,
+    "median_wall_less_proofs": 3.445,
+    "median_sieve": 0.2047,
+    "median_startup": 0.116,
+    "median_test_seconds": 3.7567,
+    "finds": [
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ],
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ],
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     67108864,
+     67108864,
+     67108864
+    ],
+    "survivors": [
+     582,
+     582,
+     582
+    ],
+    "sieve_seconds": [
+     0.0886,
+     0.1015,
+     0.0847
+    ],
+    "startup_seconds": [
+     0.141,
+     0.14,
+     0.14
+    ],
+    "tests_first": [
+     582,
+     582,
+     582
+    ],
+    "test_seconds": [
+     3.8966193000000002,
+     3.8468022,
+     3.9013513
+    ],
+    "wall_seconds": [
+     4.649,
+     4.651,
+     4.647
+    ],
+    "proof_seconds": [
+     0.697,
+     0.692,
+     0.691
+    ],
+    "wall_less_proofs": [
+     3.952,
+     3.959,
+     3.956
+    ],
+    "median_wall": 4.649,
+    "median_wall_less_proofs": 3.956,
+    "median_sieve": 0.0886,
+    "median_startup": 0.14,
+    "median_test_seconds": 3.8966,
+    "finds": [
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ],
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ],
+     [
+      [
+       "2379852357570603780",
+       2490,
+       null
+      ],
+      [
+       "2379852357570604467",
+       2490,
+       null
+      ],
+      [
+       "2379852357570606066",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608697",
+       2490,
+       null
+      ],
+      [
+       "2379852357570608889",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610515",
+       2490,
+       null
+      ],
+      [
+       "2379852357570610704",
+       2490,
+       null
+      ],
+      [
+       "2379852357570617952",
+       2490,
+       null
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 1.1224,
+   "new_over_old_wall_less_proofs": 1.1483
+  },
+  "c4_gmult": {
+   "args": [
+    "--kind",
+    "gmult",
+    "--l",
+    "64",
+    "--b",
+    "63435988",
+    "--j",
+    "1",
+    "--a-lo",
+    "7340000",
+    "--a-hi",
+    "7343000",
+    "--device",
+    "cpu",
+    "--finds",
+    "none"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     104857600,
+     104857600,
+     104857600
+    ],
+    "survivors": [
+     298,
+     298,
+     298
+    ],
+    "sieve_seconds": [
+     0.3376,
+     0.3371,
+     0.3363
+    ],
+    "startup_seconds": [
+     0.052,
+     0.051,
+     0.051
+    ],
+    "tests_first": [
+     298,
+     298,
+     298
+    ],
+    "test_seconds": [
+     1.5846781,
+     1.6331175999999998,
+     1.6974676
+    ],
+    "wall_seconds": [
+     2.026,
+     2.128,
+     2.125
+    ],
+    "proof_seconds": [
+     2.179,
+     2.19,
+     2.197
+    ],
+    "wall_less_proofs": [
+     -0.153,
+     -0.062,
+     -0.072
+    ],
+    "median_wall": 2.125,
+    "median_wall_less_proofs": -0.072,
+    "median_sieve": 0.3371,
+    "median_startup": 0.051,
+    "median_test_seconds": 1.6331,
+    "finds": [
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ],
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ],
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     4194304,
+     4194304,
+     4194304
+    ],
+    "survivors": [
+     379,
+     379,
+     379
+    ],
+    "sieve_seconds": [
+     0.0817,
+     0.082,
+     0.0817
+    ],
+    "startup_seconds": [
+     0.063,
+     0.063,
+     0.064
+    ],
+    "tests_first": [
+     379,
+     379,
+     379
+    ],
+    "test_seconds": [
+     1.9839381999999999,
+     1.7229283,
+     1.8158687
+    ],
+    "wall_seconds": [
+     2.231,
+     2.029,
+     2.132
+    ],
+    "proof_seconds": [
+     2.2,
+     2.173,
+     2.177
+    ],
+    "wall_less_proofs": [
+     0.031,
+     -0.144,
+     -0.045
+    ],
+    "median_wall": 2.132,
+    "median_wall_less_proofs": -0.045,
+    "median_sieve": 0.0817,
+    "median_startup": 0.063,
+    "median_test_seconds": 1.8159,
+    "finds": [
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ],
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ],
+     [
+      [
+       "7341525",
+       64,
+       63435988
+      ],
+      [
+       "7342029",
+       64,
+       63435988
+      ],
+      [
+       "7342826",
+       64,
+       63435988
+      ]
+     ]
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 1.0033,
+   "new_over_old_wall_less_proofs": 0.625
+  },
+  "c5": {
+   "args": [
+    "--digits",
+    "5000",
+    "--device",
+    "gpu",
+    "--finds",
+    "none",
+    "--max-tests",
+    "300"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     137438953472,
+     137438953472,
+     137438953472
+    ],
+    "survivors": [
+     1266025,
+     1264704,
+     1266643
+    ],
+    "sieve_seconds": [
+     130.1712,
+     131.2961,
+     130.8182
+    ],
+    "startup_seconds": [
+     2.039,
+     2.057,
+     2.05
+    ],
+    "tests_first": [
+     300,
+     300,
+     300
+    ],
+    "test_seconds": [
+     6.2969569,
+     2.2144406,
+     1.603683
+    ],
+    "wall_seconds": [
+     138.954,
+     136.034,
+     134.848
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     138.954,
+     136.034,
+     134.848
+    ],
+    "median_wall": 136.034,
+    "median_wall_less_proofs": 136.034,
+    "median_sieve": 130.8182,
+    "median_startup": 2.05,
+    "median_test_seconds": 2.2144,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     1099511627776,
+     1099511627776,
+     1099511627776
+    ],
+    "survivors": [
+     1083325,
+     1081687,
+     1083694
+    ],
+    "sieve_seconds": [
+     699.6002,
+     704.2697,
+     700.7289
+    ],
+    "startup_seconds": [
+     2.046,
+     2.034,
+     2.138
+    ],
+    "tests_first": [
+     300,
+     300,
+     300
+    ],
+    "test_seconds": [
+     1.7322042,
+     2.1921979,
+     2.2278948
+    ],
+    "wall_seconds": [
+     703.867,
+     708.87,
+     705.569
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     703.867,
+     708.87,
+     705.569
+    ],
+    "median_wall": 705.569,
+    "median_wall_less_proofs": 705.569,
+    "median_sieve": 700.7289,
+    "median_startup": 2.046,
+    "median_test_seconds": 2.1922,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 5.1867,
+   "new_over_old_wall_less_proofs": 5.1867
+  },
+  "c6": {
+   "args": [
+    "--kind",
+    "cyclo-minus",
+    "--n",
+    "11",
+    "--b-lo",
+    "20000",
+    "--b-hi",
+    "20100",
+    "--device",
+    "gpu",
+    "--finds",
+    "none"
+   ],
+   "old": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     8136790481,
+     8136790481,
+     8136790481
+    ],
+    "survivors": [
+     9,
+     9,
+     9
+    ],
+    "sieve_seconds": [
+     79.5847,
+     79.2234,
+     78.8657
+    ],
+    "startup_seconds": [
+     20.04,
+     20.169,
+     20.092
+    ],
+    "tests_first": [
+     9,
+     9,
+     9
+    ],
+    "test_seconds": [
+     17.5451604,
+     17.5091353,
+     17.5955387
+    ],
+    "wall_seconds": [
+     117.292,
+     117.067,
+     116.732
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     117.292,
+     117.067,
+     116.732
+    ],
+    "median_wall": 117.067,
+    "median_wall_less_proofs": 117.067,
+    "median_sieve": 79.2234,
+    "median_startup": 20.092,
+    "median_test_seconds": 17.5452,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "new": {
+    "exit": [
+     0,
+     0,
+     0
+    ],
+    "depth": [
+     524288,
+     524288,
+     524288
+    ],
+    "survivors": [
+     21,
+     21,
+     21
+    ],
+    "sieve_seconds": [
+     0.0717,
+     0.0718,
+     0.0728
+    ],
+    "startup_seconds": [
+     2.191,
+     0.41,
+     0.405
+    ],
+    "tests_first": [
+     21,
+     21,
+     21
+    ],
+    "test_seconds": [
+     2.2479813,
+     2.2265456,
+     2.2247194
+    ],
+    "wall_seconds": [
+     5.385,
+     3.619,
+     3.703
+    ],
+    "proof_seconds": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wall_less_proofs": [
+     5.385,
+     3.619,
+     3.703
+    ],
+    "median_wall": 3.703,
+    "median_wall_less_proofs": 3.703,
+    "median_sieve": 0.0718,
+    "median_startup": 0.41,
+    "median_test_seconds": 2.2265,
+    "finds": [
+     [],
+     [],
+     []
+    ],
+    "finds_proven_and_rechecked": true
+   },
+   "same_finds_per_seed": [
+    true,
+    true,
+    true
+   ],
+   "new_over_old_wall": 0.0316,
+   "new_over_old_wall_less_proofs": 0.0316
+  }
+ }
+}

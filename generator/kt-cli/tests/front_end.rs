@@ -232,7 +232,7 @@ fn kinds_json() {
         for key in ["plain_name", "description", "line", "proof", "size_word"] {
             assert!(!k[key].as_str().unwrap_or("").is_empty(), "{key}: {k}");
         }
-        // From 0.8.0 the card takes every kind: the kinds of K·2^m ± 1, each member's Fermat tests of the kinds of a
+        // From 1.0.0 the card takes every kind: the kinds of K·2^m ± 1, each member's Fermat tests of the kinds of a
         // base b, and the tests of the sparse and spiral kinds on its general engine (from 20 digits to its largest
         // number, every test).
         assert_eq!(k["devices"], serde_json::json!(["cpu", "gpu"]), "{k}");
@@ -320,7 +320,7 @@ fn estimate_against_the_record() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0: where one test on one thread would take longer than the budget (here a roof of 300,000 digits, about
+/// 1.0.0: where one test on one thread would take longer than the budget (here a roof of 300,000 digits, about
 /// three hours), `kt estimate` on the processor estimates the time from part of a test within seconds: its line says
 /// so in place of a median of whole tests, and the JSON's `rate_source` tells the estimate from a measurement.
 #[test]
@@ -812,7 +812,7 @@ fn spiral_kinds_from_the_command_line() {
     assert_eq!(o.status.code(), Some(0), "{}", text(&o));
     // Refusals: the card, and the options of other families.
     for (args, why) in [
-        // 0.8.0: the card takes the spiral kinds up to its general engine's largest number.
+        // 1.0.0: the card takes the spiral kinds up to its general engine's largest number.
         (&["hunt", "record", "--kind", "gspiral", "--l", "16777216", "--b", "100000", "--a-lo", "1", "--a-hi", "50", "--device", "gpu"][..], "general engine takes numbers up to"),
         (&["hunt", "record", "--kind", "gspiral", "--digits", "100", "--m", "5"][..], "sparse kinds"),
         (&["hunt", "record", "--kind", "gspiral", "--digits", "100", "--j", "2"][..], "no multiplier"),

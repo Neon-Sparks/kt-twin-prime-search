@@ -1,0 +1,86 @@
+== 16:19:05 T60 start; old: kt 0.7.0; new: kt 0.7.0 (branch build)
+== 16:19:05 prove_20165_old_r1: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:24:31 prove_20165_old_r1: exit 0, wall 112.83 s; kt recheck True (16.87 s); separate checker True (196.85 s)
+== 16:24:31 prove_20165_new_r1: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:28:49 prove_20165_new_r1: exit 0, wall 41.64 s; kt recheck True (19.03 s); separate checker True (197.33 s)
+== 16:28:49 prove_20165_old_r2: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:34:25 prove_20165_old_r2: exit 0, wall 113.43 s; kt recheck True (17.24 s); separate checker True (204.67 s)
+== 16:34:25 prove_20165_new_r2: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:38:43 prove_20165_new_r2: exit 0, wall 41.83 s; kt recheck True (19.25 s); separate checker True (197.44 s)
+== 16:38:43 prove_20165_old_r3: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:44:10 prove_20165_old_r3: exit 0, wall 112.71 s; kt recheck True (17.02 s); separate checker True (196.83 s)
+== 16:44:10 prove_20165_new_r3: kt prove --kind cyclo-minus --b 20165 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+20165^2048-20165^1024-1 (8816 digits): prime (the N + 1 test (Morrison))
+prime proven: 20165^2048-20165^1024-1 (8816 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:48:28 prove_20165_new_r3: exit 0, wall 41.96 s; kt recheck True (19.05 s); separate checker True (196.85 s)
+== 16:48:28 prove_61932_old_r1: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 16:55:12 prove_61932_old_r1: exit 0, wall 132.55 s; kt recheck True (22.22 s); separate checker True (249.78 s)
+== 16:55:12 prove_61932_new_r1: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 17:00:28 prove_61932_new_r1: exit 0, wall 39.95 s; kt recheck True (25.90 s); separate checker True (249.74 s)
+== 17:00:28 prove_61932_old_r2: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 17:07:13 prove_61932_old_r2: exit 0, wall 132.45 s; kt recheck True (22.21 s); separate checker True (250.18 s)
+== 17:07:13 prove_61932_new_r2: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 17:12:28 prove_61932_new_r2: exit 0, wall 39.86 s; kt recheck True (25.68 s); separate checker True (250.07 s)
+== 17:12:28 prove_61932_old_r3: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 17:19:14 prove_61932_old_r3: exit 0, wall 132.44 s; kt recheck True (21.81 s); separate checker True (252.05 s)
+== 17:19:14 prove_61932_new_r3: kt prove --kind cyclo-minus --b 61932 --n 11
+kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+61932^2048-61932^1024-1 (9814 digits): prime (the N + 1 test (Morrison))
+prime proven: 61932^2048-61932^1024-1 (9814 digits)
+certificate: <path> (re-checked)
+verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked
+== 17:24:29 prove_61932_new_r3: exit 0, wall 40.10 s; kt recheck True (25.08 s); separate checker True (249.64 s)
+== 17:24:29 T60 done

@@ -1,0 +1,161 @@
+{
+ "test": "T60",
+ "old": "kt 0.7.0",
+ "new": "kt 0.7.0 (branch build)",
+ "numbers": {
+  "20165": {
+   "digits": 8816,
+   "old": [
+    {
+     "name": "prove_20165_old_r1",
+     "exit": 0,
+     "wall_seconds": 112.834,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 16.871,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 196.848,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_20165_old_r2",
+     "exit": 0,
+     "wall_seconds": 113.435,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 17.241,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 204.668,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_20165_old_r3",
+     "exit": 0,
+     "wall_seconds": 112.712,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 17.016,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 196.826,
+     "separate_checker_last_line": "OK <path>"
+    }
+   ],
+   "new": [
+    {
+     "name": "prove_20165_new_r1",
+     "exit": 0,
+     "wall_seconds": 41.643,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 19.032,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 197.33,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_20165_new_r2",
+     "exit": 0,
+     "wall_seconds": 41.831,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 19.252,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 197.444,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_20165_new_r3",
+     "exit": 0,
+     "wall_seconds": 41.959,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 19.046,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 196.846,
+     "separate_checker_last_line": "OK <path>"
+    }
+   ],
+   "median_wall_old": 112.834,
+   "median_wall_new": 41.831,
+   "new_over_old": 0.3707,
+   "median_recheck_new_build": 19.046
+  },
+  "61932": {
+   "digits": 9814,
+   "old": [
+    {
+     "name": "prove_61932_old_r1",
+     "exit": 0,
+     "wall_seconds": 132.553,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 22.215,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 249.775,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_61932_old_r2",
+     "exit": 0,
+     "wall_seconds": 132.449,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 22.214,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 250.185,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_61932_old_r3",
+     "exit": 0,
+     "wall_seconds": 132.44,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 21.813,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 252.049,
+     "separate_checker_last_line": "OK <path>"
+    }
+   ],
+   "new": [
+    {
+     "name": "prove_61932_new_r1",
+     "exit": 0,
+     "wall_seconds": 39.949,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 25.903,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 249.737,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_61932_new_r2",
+     "exit": 0,
+     "wall_seconds": 39.864,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 25.684,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 250.073,
+     "separate_checker_last_line": "OK <path>"
+    },
+    {
+     "name": "prove_61932_new_r3",
+     "exit": 0,
+     "wall_seconds": 40.1,
+     "verdict": "verdict: prime, proven; certificate <path> (kt-base-cert-1) written and re-checked",
+     "recheck_ok": true,
+     "recheck_seconds_new_build": 25.081,
+     "separate_checker_ok": true,
+     "separate_checker_seconds": 249.642,
+     "separate_checker_last_line": "OK <path>"
+    }
+   ],
+   "median_wall_old": 132.449,
+   "median_wall_new": 39.949,
+   "new_over_old": 0.3016,
+   "median_recheck_new_build": 25.684
+  }
+ }
+}

@@ -952,7 +952,7 @@ fn minus_steps_match_gmp_quick() {
 }
 
 /// A test of one number (the −1 member of cyclo after a proved +1 member) loads a chain of one lane, not a whole
-/// batch of copies of it; a part-filled batch (0.8.0) the least of the fixed lane counts that holds it; a call of
+/// batch of copies of it; a part-filled batch (1.0.0) the least of the fixed lane counts that holds it; a call of
 /// more than a batch ends with its remainder's lanes. The verdicts are GMP's. Every remainder from 1 to 70 then
 /// builds no kernels beyond those of the lane counts already used (at most four counts per batch).
 #[test]
@@ -975,7 +975,7 @@ fn one_number_one_lane() {
     assert_eq!(dev.compiles(), built, "remainders 1 to 70 build nothing new");
 }
 
-/// A part batch on three primes (0.8.0): five b above the two-prime limit at n = 11 in a batch of 64 load a chain of
+/// A part batch on three primes (1.0.0): five b above the two-prime limit at n = 11 in a batch of 64 load a chain of
 /// eight lanes on three primes; the verdicts are GMP's.
 #[test]
 fn part_batch_on_three_primes() {

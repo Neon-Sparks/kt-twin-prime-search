@@ -12,8 +12,9 @@ each find that a separate small Python program re-checks. The first family runs 
 card; the other three can use a graphics card for the tests of their numbers too, with every proof on the processor. It can be used through a window (`kt gui`) or from the command
 line.
 
-**Status (12 Dec 2026): work in progress.** The first release (7 Dec 2026) reached 5,000 digits; version 2, in
-this repository, has proven twins of 10,000 digits and is not finished. Version 0.7.0, a pre-release, has
+**Status (12 Dec 2026): version 1.0.0, the first full release of `kt`; development goes on.** An earlier program
+(7 Dec 2026) reached 5,000 digits; `kt`, the program in this repository (called version 2 in the paper and the
+notes), has proven twins of 10,000 digits. Version 1.0.0 has
 ready-made downloads for Windows and Linux (see [Install](#install)), 20 kinds of prime in four families, and a
 window front end, and runs the tests of the first family, and with `--device gpu` those of the powers of a base, on a graphics card
 through OpenCL where one is found.
@@ -32,7 +33,7 @@ automatically on Windows and Linux, and its fastest arithmetic on the processor 
 
 ## Install
 
-Ready-made downloads, from version 0.2.0 (pre-releases; the newest is 0.7.0), are on the
+Ready-made downloads (the newest is 1.0.0, the first full release; 0.2.0 to 0.7.0 were pre-releases), are on the
 [Releases page](https://github.com/Neon-Sparks/kt-twin-prime-search/releases): an installer and a zip for
 Windows, a tar.gz for Linux, and a file with the SHA-256 of each. The Windows installer adds a Start-menu entry
 **kt** that opens the window, and **kt command line** for typed commands. The
@@ -307,8 +308,10 @@ Version 2 is not finished. Since this section was first written, the tests on th
 downloads for Windows and Linux (0.2.0), nine kinds of prime and a first window (0.3.0), seven more kinds and
 the window's second stage (0.4.0), the four spiral kinds with their elliptic-curve proof (0.5.0), the card's
 test for the powers of a base with deeper sieves for the eleven newer kinds (0.6.0), and the card's test
-for `cyclo-minus` and both numbers of `cyclo` (0.7.0) have been built.
-Planned: recorded timings of the newest parts (T58 to T60); more speed work; more of the window. The ideas
+for `cyclo-minus` and both numbers of `cyclo` (0.7.0), and the card's test for the sparse and spiral kinds with a
+measured choice between the card and the processor (1.0.0) have been built.
+Planned for 1.1 and later: the points left open by T58 and T59 (`TESTS.md`), more speed work on the card, more of
+the window. The ideas
 considered, with their expected gains, are in `research/stage2_novel_ideas.md`, and the paper's Section 7 says
 what the work does not cover.
 

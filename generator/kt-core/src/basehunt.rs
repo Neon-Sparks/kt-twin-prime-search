@@ -19,7 +19,7 @@
 //! ([`crate::kind::base::BaseMember::for_each_root`]); and where the window above the guard is small against the
 //! roots, each of its b is tested against p directly instead ([`direct_is_cheaper`]). Bounds up to 2^62 are taken
 //! for every kind, in bounded memory (see [`crate::primes`]); deeper ones are refused (the trial factors' arithmetic
-//! needs primes below 2^63). **Depth rule** (0.8.0): `--depth auto` is the cost rule of [`crate::costdepth`]: stages
+//! needs primes below 2^63). **Depth rule** (1.0.0): `--depth auto` is the cost rule of [`crate::costdepth`]: stages
 //! doubling from 2^16, each run only while its predicted cost per removed b (time measured, removals from
 //! [`BaseKind::tests_per_find`], since a window of a few hundred b gives counts too small to measure) is below the
 //! value of a test; on a card that value is its seconds per test times the threads. The fixed rule of 0.7.0
@@ -150,7 +150,7 @@ pub fn plan_base(t: &Target, spec: &BaseSpec) -> Result<BasePlan> {
     })
 }
 
-/// The fixed rule of `--depth auto` before 0.8.0 (kept for old records and for `kt estimate` without a rate): 2^20·(D/100)², within [2^20, 2^62] (see the module notes; 2^62 is the deepest bound
+/// The fixed rule of `--depth auto` before 1.0.0 (kept for old records and for `kt estimate` without a rate): 2^20·(D/100)², within [2^20, 2^62] (see the module notes; 2^62 is the deepest bound
 /// the sieves take, [`crate::primes::SIEVE_LIMIT`]).
 pub fn auto_depth(digits: u64) -> u64 {
     let d = digits as f64 / 100.0;
@@ -167,7 +167,7 @@ pub struct FirstSieve {
     pub value: Option<f64>,
 }
 
-/// The sieve of a new tag's first window by `rule` (0.8.0), for a hunt and for `kt estimate` alike: algebraic
+/// The sieve of a new tag's first window by `rule` (1.0.0), for a hunt and for `kt estimate` alike: algebraic
 /// factors removed, then a fixed depth or the cost rule ([`crate::costdepth`]) with V = `first_value` (thread-seconds
 /// of a test of the first member: on the processor the single-thread time of the path taken, on a card
 /// [`crate::costdepth::card_value`]) plus the later member's test weighted by the chance it is reached, and the
@@ -228,7 +228,7 @@ pub fn tests_ahead(plan: &BasePlan, finds: Option<u64>, max_tests: Option<u64>) 
     most.max(1)
 }
 
-/// The fixed rule in words, as records written before 0.8.0 have it.
+/// The fixed rule in words, as records written before 1.0.0 have it.
 pub const AUTO_DEPTH_RULE: &str = "fixed rule of the base family: B = 2^20 x (D/100)^2 within [2^20, 2^62], D the \
 digits of the window's first b; every window sieved to the first window's depth";
 
@@ -1223,7 +1223,7 @@ pub(crate) fn hunt_base_locked(
         }
         say(&format!("[{}] {}", cfg.tag, plan.describe()));
         say(&format!("[{}] {}", cfg.tag, line()));
-        // The test time of a new tag: on a card the rate of its batch trial (0.8.0: no batch of real tests is made
+        // The test time of a new tag: on a card the rate of its batch trial (1.0.0: no batch of real tests is made
         // and thrown away to time it), or without a trial one small group of the card's tests, timed after a first call of
         // the same group has built its kernels; else three GMP tests.
         let m = kind.members()[0];
@@ -1244,7 +1244,7 @@ pub(crate) fn hunt_base_locked(
                 d.fermat(m, &on_card, plan.n).map_err(|e| format!("graphics card {}: {e}", d.base_name()))?;
                 (TestTimes::whole(vec![t.elapsed().as_secs_f64() / on_card.len() as f64]), "the card, per test of a group")
             }
-            // 0.8.0: the times `--device auto` took for this tag, where it took them (nothing timed twice). Whole
+            // 1.0.0: the times `--device auto` took for this tag, where it took them (nothing timed twice). Whole
             // tests where one fits the budget, else an estimate from part of a test (said, and no samples kept).
             _ => match &cfg.base_timed {
                 Some(t) => (t.gmp_times(), "GMP, timed for --device auto"),
@@ -1400,7 +1400,7 @@ pub(crate) fn hunt_base_locked(
     // On a card: this session's first-member tests the card made, and those it handed to the processor.
     let card_made = std::cell::Cell::new(0u64);
     let card_handed = std::cell::Cell::new(0u64);
-    // The card's failed checks stop the hunt by the rule of the K*2^m hunts (0.8.0).
+    // The card's failed checks stop the hunt by the rule of the K*2^m hunts (1.0.0).
     let mut rule = crate::device::FailureRule::new();
     let session = |rec: &HuntRecord, stop: String| Session {
         started_utc: started_utc.clone(),
@@ -2436,10 +2436,10 @@ mod tests {
         }
     }
 
-    /// 0.8.0, `--device auto`: the choice handed in by `kt hunt` goes into the session and into the record of the tag it
+    /// 1.0.0, `--device auto`: the choice handed in by `kt hunt` goes into the session and into the record of the tag it
     /// made (the card's, with the device; then a resume on the processor by its own choice, which only its session
     /// keeps); the finds are those of the processor's hunt with GMP.
-    /// 0.8.0: the processor's times `--device auto` took are used by the hunt, not taken again: its `t_test` is
+    /// 1.0.0: the processor's times `--device auto` took are used by the hunt, not taken again: its `t_test` is
     /// their median, its path the one [`processor_path`] gives from them (GMP or the program's own checked test), and
     /// the cost rule's V that path's time.
     #[test]
@@ -2489,7 +2489,7 @@ mod tests {
         std::fs::remove_dir_all(&rg).ok();
     }
 
-    /// 0.8.0: with the card's batch trial in the config, a new tag takes its test time from the trial's rate and makes
+    /// 1.0.0: with the card's batch trial in the config, a new tag takes its test time from the trial's rate and makes
     /// no batch of real tests to time it (0.7.0 made one more call of the first member, up to a whole batch, whose
     /// results were thrown away).
     #[test]
@@ -2556,7 +2556,7 @@ mod tests {
         assert!(tests_ahead(&small, Some(1), None) < small.candidates);
     }
 
-    /// `--depth auto` (0.8.0) runs the cost rule's stages from 2^16, doubling, says so in the record, and finds what
+    /// `--depth auto` (1.0.0) runs the cost rule's stages from 2^16, doubling, says so in the record, and finds what
     /// GMP finds over the whole range; two fixed depths over the whole range find the same.
     #[test]
     fn cost_rule_and_whole_range_finds() {
@@ -2764,7 +2764,7 @@ mod tests {
         std::fs::remove_dir_all(&results).ok();
     }
 
-    /// 0.8.0 review: a card whose checks fail on every test stops the hunt by the rule of the K*2^m hunts (three
+    /// 1.0.0 review: a card whose checks fail on every test stops the hunt by the rule of the K*2^m hunts (three
     /// numbers in a row) with an error that says the device is not reliable; every find recorded before it is proved.
     #[test]
     fn failed_checks_of_the_card_stop_the_hunt() {

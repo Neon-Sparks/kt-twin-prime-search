@@ -25,7 +25,7 @@
 //! p's norm is trial-divided by q = 4jp + 1 < B only (its factor law); em-norm likewise by q = 6jp + 1 < B; B at most
 //! 2^62. The q with a prime factor below 2^16 other than themselves are struck first, and each q left costs one power
 //! ([`trial_factor`] says why neither changes what is removed). A candidate whose N equals the prime q is never
-//! cleared. **Depth rule** (0.8.0): `--depth auto` is the cost rule of [`crate::costdepth`] (stages doubling from 2^16
+//! cleared. **Depth rule** (1.0.0): `--depth auto` is the cost rule of [`crate::costdepth`] (stages doubling from 2^16
 //! while a removal costs less than a test; removals from [`window_tests_per_find`]), every window to the depth of the
 //! first; `--depth B` sieves to B. The fixed rule of 0.7.0 ([`auto_depth`]) stays for old records and for `kt estimate` without a rate.
 //!
@@ -218,12 +218,12 @@ pub fn plan_sparse(t: &Target, spec: &SparseSpec) -> Result<SparsePlan> {
     })
 }
 
-/// The fixed rule of `--depth auto` before 0.8.0 (kept for old records and for `kt estimate` without a rate): the base family's, 2^20·(D/100)² within [2^20, 2^62].
+/// The fixed rule of `--depth auto` before 1.0.0 (kept for old records and for `kt estimate` without a rate): the base family's, 2^20·(D/100)² within [2^20, 2^62].
 pub fn auto_depth(digits: u64) -> u64 {
     crate::basehunt::auto_depth(digits)
 }
 
-/// The fixed rule in words, as records written before 0.8.0 have it.
+/// The fixed rule in words, as records written before 1.0.0 have it.
 pub const AUTO_DEPTH_RULE: &str = "fixed rule of the sparse family: B = 2^20 x (D/100)^2 within [2^20, 2^62], D the \
 digits of the window's first candidate; every window sieved to the first window's depth";
 
@@ -1012,7 +1012,7 @@ fn rate_on_threads_parts(plan: &SparsePlan, threads: usize) -> f64 {
     crate::autodevice::parts_on_threads(threads, &|i| estimate_test(plan, cs[i % cs.len()]).seconds)
 }
 
-/// The sieve of a new tag's first window by `rule` (0.8.0), for a hunt and for `kt estimate` alike: algebraic
+/// The sieve of a new tag's first window by `rule` (1.0.0), for a hunt and for `kt estimate` alike: algebraic
 /// factors removed, then a fixed depth or the cost rule ([`crate::costdepth`]) with V = `value` (thread-seconds of a
 /// test: on the processor the single-thread GMP time, on a card [`crate::costdepth::card_value`]) and the share f
 /// from `want`. Returns the sieve, its stages, the record's `depth_rule` and the V weighed (None for a fixed depth).
@@ -1234,7 +1234,7 @@ pub(crate) fn hunt_sparse_locked(
         let timed = time_tests_timed(&plan);
         let (t_samples, t_test, t_estimated) = (timed.samples.clone(), timed.seconds(), timed.estimate.is_some());
         say(&format!("[{}] t_test = {t_test:.6} s ({}, GMP)", cfg.tag, timed.words()));
-        // V of the cost rule (0.8.0): on a card its trial's wall seconds per test times the threads, else GMP's.
+        // V of the cost rule (1.0.0): on a card its trial's wall seconds per test times the threads, else GMP's.
         let rate = card.and(cfg.device_report.as_ref()).map(|r| r.tests_per_second).filter(|r| *r > 0.0 && r.is_finite());
         let value = rate.map_or(t_test, |r| crate::costdepth::card_value(r, cfg.threads));
         if let Some(p) = &cfg.progress {
@@ -1730,7 +1730,7 @@ mod tests {
         }
     }
 
-    /// `--depth auto` (0.8.0, the cost rule from 2^16) and two fixed depths over a whole range find the same: what
+    /// `--depth auto` (1.0.0, the cost rule from 2^16) and two fixed depths over a whole range find the same: what
     /// GMP finds.
     #[test]
     fn whole_range_finds_at_any_depth() {
@@ -1753,7 +1753,7 @@ mod tests {
         }
     }
 
-    /// 0.8.0: the survivors each stage records (and the cost rule weighs) are the bits really set. gm-norm and
+    /// 1.0.0: the survivors each stage records (and the cost rule weighs) are the bits really set. gm-norm and
     /// em-norm clear the p that are not prime before the first stage, so a count from the candidates would be some
     /// three times too high at p up to 1300; roof clears nothing before.
     #[test]
@@ -2246,7 +2246,7 @@ mod tests {
         assert!(dev.gerbicz_checks >= made, "{what}: {} checks, {made} powers", dev.gerbicz_checks);
         assert!(dev.gerbicz_failures + dev.fft_fallbacks <= handed, "{what}");
     }
-    /// 0.8.0: each sparse kind hunted with its powers on a device (here GMP behind the device's interface, in batches
+    /// 1.0.0: each sparse kind hunted with its powers on a device (here GMP behind the device's interface, in batches
     /// of 7) finds what the processor finds, with the same certificates and counts; the session says the device and
     /// how many powers it made and handed back. A device that refuses numbers above a size, or fails on some calls,
     /// gives the same record, the numbers it did not decide counted as handed to the processor.
@@ -2299,7 +2299,7 @@ mod tests {
         }
     }
 
-    /// 0.8.0: the processor's rate `--device auto` compares is measured on the window's largest numbers (the size
+    /// 1.0.0: the processor's rate `--device auto` compares is measured on the window's largest numbers (the size
     /// of the card's trial), and the run on the threads gives a rate.
     #[test]
     fn rate_on_threads_measures() {
@@ -2388,7 +2388,7 @@ mod tests {
         }
     }
 
-    /// 0.8.0, `--device auto`: the choice handed in by `kt hunt` (the card, by injected rates that favour it; then
+    /// 1.0.0, `--device auto`: the choice handed in by `kt hunt` (the card, by injected rates that favour it; then
     /// the processor, by rates that favour it) goes into the session and into the record of the tag it made; a resume
     /// with another choice adds it to its own session and leaves the record's. The finds are the processor's whatever
     /// was chosen.
@@ -2426,7 +2426,7 @@ mod tests {
         std::fs::remove_dir_all(&cpu_dir).ok();
     }
 
-    /// 0.8.0: a device that answers "prime" for a composite number stops the hunt with an error that says the card
+    /// 1.0.0: a device that answers "prime" for a composite number stops the hunt with an error that says the card
     /// and GMP disagree; the number is not recorded as a find, and every find recorded before it is a prime. (A device
     /// that answers "composite" for a prime cannot be caught by the hunt: the Gerbicz-Li check on the device is what
     /// guards that answer, as on the processor.)
@@ -2453,7 +2453,7 @@ mod tests {
         crate::device::DeviceReport { name: "gmp-general".into(), batch: 7, arith: String::new(), trial: Vec::new(), tests_per_second: 0.0 }
     }
 
-    /// 0.8.0 review: the notes of the card's failed calls: each said once with its text, and one line more when the
+    /// 1.0.0 review: the notes of the card's failed calls: each said once with its text, and one line more when the
     /// session's count reaches three.
     #[test]
     fn card_error_notes_say_each_error_once() {
@@ -2468,7 +2468,7 @@ mod tests {
         assert!(card_error_notes("c", &[], &mut n).is_empty());
     }
 
-    /// 0.8.0 review: a card whose calls fail (an error, or a short answer) is called no more after three failures in
+    /// 1.0.0 review: a card whose calls fail (an error, or a short answer) is called no more after three failures in
     /// a session; the record is the processor's, every power of the session handed to the processor.
     #[test]
     fn three_card_errors_leave_the_card_for_the_session() {
@@ -2498,7 +2498,7 @@ mod tests {
         std::fs::remove_dir_all(&cpu_dir).ok();
     }
 
-    /// 0.8.0 review: the card's counts are those of the candidates applied. A target of finds reached inside a batch
+    /// 1.0.0 review: the card's counts are those of the candidates applied. A target of finds reached inside a batch
     /// of 32 gives the counts and the position of a hunt in batches of 1, and its resume to the next find counts each
     /// power once.
     #[test]
@@ -2526,7 +2526,7 @@ mod tests {
         assert_eq!(key(&two32), key(&two1));
     }
 
-    /// 0.8.0 review: an answer with a failed check or a flagged digit is counted as handed to the processor (the
+    /// 1.0.0 review: an answer with a failed check or a flagged digit is counted as handed to the processor (the
     /// card's lane tested again with GMP) and the record is the processor's; three failed checks in a row stop the
     /// hunt by the rule of the K*2^m hunts, every find recorded before it a prime.
     #[test]
@@ -2569,7 +2569,7 @@ mod tests {
         std::fs::remove_dir_all(&cpu_dir).ok();
     }
 
-    /// 0.8.0 review: a device's "prime" for an em-norm number that is composite (a cube root of one modulo
+    /// 1.0.0 review: a device's "prime" for an em-norm number that is composite (a cube root of one modulo
     /// N = 3^41 + 3^21 + 1 = 2337001 · 15606752580607, made from those of its two factors) stops the hunt with the
     /// error that the card and GMP disagree; resumed on the processor the hunt ends as the processor's own.
     #[test]
@@ -2614,7 +2614,7 @@ mod tests {
         }
     }
 
-    /// 0.8.0 review: a certificate that cannot be written (a folder in its place) for a card's prime that GMP
+    /// 1.0.0 review: a certificate that cannot be written (a folder in its place) for a card's prime that GMP
     /// confirms is handled as on the processor: the find is not recorded as proven, the hunt goes on, and nothing
     /// says the card and GMP disagree.
     #[test]
@@ -2643,7 +2643,7 @@ mod tests {
         std::fs::remove_dir_all(&b_dir).ok();
     }
 
-    /// 0.8.0 review: a card hunt stopped inside (its test cap) and resumed on the card or on the processor, and a
+    /// 1.0.0 review: a card hunt stopped inside (its test cap) and resumed on the card or on the processor, and a
     /// processor's hunt resumed on the card, give the record of the processor's hunt run straight through apart from
     /// the pinned fields; the record keeps the device the hunt was made on (as for the base kinds).
     #[test]

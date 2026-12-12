@@ -752,7 +752,7 @@ fn base_hunt_on_the_card() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0, with a card: `kt hunt record --device gpu` for a sparse kind (gm-norm) and a spiral kind (gspiral) checks
+/// 1.0.0, with a card: `kt hunt record --device gpu` for a sparse kind (gm-norm) and a spiral kind (gspiral) checks
 /// the card's general engine against GMP at the hunt's size, runs a short trial, makes the tests on the card and
 /// records the same finds as the processor's hunt, each certificate re-checked by `kt recheck`; the session names
 /// the card and its counts. `kt estimate --device gpu` measures the card's rate for both.
@@ -770,7 +770,7 @@ fn sparse_and_spiral_hunts_on_the_card() {
         ("gspiral", vec!["--l", "4", "--b", "118", "--a-lo", "0", "--a-hi", "1500"]),
     ];
     for (kind, range) in rows {
-        // One fixed depth on both devices: from 0.8.0 `--depth auto` weighs a test by its device, so the two could sieve
+        // One fixed depth on both devices: from 1.0.0 `--depth auto` weighs a test by its device, so the two could sieve
         // to different depths and test the same finds in another order.
         let finds = |device: &str| {
             let tag = format!("{kind}_{device}");
@@ -851,7 +851,7 @@ fn gmult_on_the_card_names_the_general_engine() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0: the cost rule of `--depth auto` on the card, end to end, for one kind of each family: the card's hunt and
+/// 1.0.0: the cost rule of `--depth auto` on the card, end to end, for one kind of each family: the card's hunt and
 /// the processor's each sieve to their own depth (the card's test weighed at its seconds per test times the threads,
 /// shown in the record's `sieve_value`), and over a whole small range both find the same numbers, as the finds of a
 /// whole range do not depend on the depth.
@@ -900,7 +900,7 @@ fn auto_depth_on_the_card() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0: `--device gpu` for a sparse or spiral kind on a PC without a card fails before the sieve, with a plain
+/// 1.0.0: `--device gpu` for a sparse or spiral kind on a PC without a card fails before the sieve, with a plain
 /// message and no record; `--device auto` gives the processor.
 #[test]
 fn sparse_and_spiral_gpu_without_card() {
@@ -960,7 +960,7 @@ fn finds_of(rec: &serde_json::Value) -> Vec<(String, u64)> {
     v
 }
 
-/// 0.8.0, `--device auto` for the newer kinds at a small size: the processor, with one line that says why (no card;
+/// 1.0.0, `--device auto` for the newer kinds at a small size: the processor, with one line that says why (no card;
 /// with a card, a hunt this small is too little work to try it), the choice kept in the session and the record, and
 /// the finds those of `--device cpu`.
 #[test]
@@ -1001,7 +1001,7 @@ fn auto_small_newer_hunts_take_the_processor() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0, with a card: `--device auto` with rates that favour the card (injected in place of the measured ones)
+/// 1.0.0, with a card: `--device auto` with rates that favour the card (injected in place of the measured ones)
 /// runs the hunt on the card; with rates that favour the processor, after the card's trial, on the processor; both
 /// say both rates and why, and find what `--device cpu` finds.
 #[test]
@@ -1035,7 +1035,7 @@ fn auto_takes_the_faster_device() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0, with a card, two threads: the processor's rate compared is the one measured on all the hunt's threads,
+/// 1.0.0, with a card, two threads: the processor's rate compared is the one measured on all the hunt's threads,
 /// not the threads over one thread's time. Injected: one test takes 1 s on one thread (scaled: 2 tests/s), the run on
 /// both threads makes 1 test/s, the card 1.5: the scaled figure would take the processor, the measured one takes the
 /// card, and the choice names its source. Where one test takes 40 s on one thread (over 30 s), the run on the threads
@@ -1087,7 +1087,7 @@ fn reason_class(why: &str) -> &'static str {
     "other"
 }
 
-/// 0.8.0: `kt estimate` (default auto) names the device `kt hunt` takes for the same arguments, by the same work
+/// 1.0.0: `kt estimate` (default auto) names the device `kt hunt` takes for the same arguments, by the same work
 /// rule: a small whole range (tiny: the processor, no trial), a hunt capped by time, and a spiral hunt on two
 /// threads (the estimate on the threads asked for).
 #[test]
@@ -1124,7 +1124,7 @@ fn estimate_choice_equals_the_hunts() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0, with a card: the real measurement, no injected figure, for one kind of each family: both rates above 0
+/// 1.0.0, with a card: the real measurement, no injected figure, for one kind of each family: both rates above 0
 /// and finite, their sources named, the processor measured on the hunt's threads, and the device the one
 /// [`decide`]'s rule gives for those rates (the card at 90% of the processor's rate or more). Each hunt is capped at
 /// half a minute so it is not tiny.
@@ -1172,7 +1172,7 @@ fn auto_measures_both_devices() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0: where a hunt's range cannot be planned, the device event under auto says auto was asked and why the
+/// 1.0.0: where a hunt's range cannot be planned, the device event under auto says auto was asked and why the
 /// processor was named (not "asked for (--device cpu)"), and the hunt ends with its own error.
 #[test]
 fn auto_with_a_range_that_cannot_be_planned() {
@@ -1190,7 +1190,7 @@ fn auto_with_a_range_that_cannot_be_planned() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0, with a card: `--reduce generic` keeps a base hunt on the processor under auto, said why; and where one
+/// 1.0.0, with a card: `--reduce generic` keeps a base hunt on the processor under auto, said why; and where one
 /// test is more than 5% of the hunt's predicted time (injected: 1 s a test, two threads, about 30 numbers), the run
 /// on the threads is skipped and the scaled figure decides, said so.
 #[test]
@@ -1212,7 +1212,7 @@ fn auto_generic_and_the_share_skip() {
     std::fs::remove_dir_all(&dir).ok();
 }
 
-/// 0.8.0: a resumed tag keeps the device of its last session under `--device auto`. A record made before this
+/// 1.0.0: a resumed tag keeps the device of its last session under `--device auto`. A record made before this
 /// change (on the processor, with no `device_choice`) goes on on the processor whatever the rates say, and its
 /// record is unchanged but for the new session; with a card, a card tag goes on on the card whatever the rates say.
 /// The finds are those of a hunt on the processor in one go.

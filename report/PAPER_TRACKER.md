@@ -182,9 +182,9 @@ Facts from `CHANGELOG.md`, `TESTS.md`, `LOG.md`, `research/spiral_cm_proof.md`, 
   checkers accepting every certificate; counts equal to gmpy2's over every candidate in all 16 ranges; 62 known
   primes proved; the failed prediction was `kt prove --kind gfermat --b 3` not refused). Both are correctness tests,
   all short; no time from them is used. 63 spiral finds of T57 have no independent prover on this PC (PFGW and gmpy2
-  gave probable-prime verdicts only). Last registered test number: T60 (T58, T59 and T60 registered and not run).
+  gave probable-prime verdicts only). Last registered test number: T60 (T58, T59 and T60 run on 12 Dec 2026; results in `TESTS.md`).
 - **Releases:** 0.3.0, 0.4.0, 0.5.0 and 0.6.0 (11 Dec 2026) and 0.7.0 (12 Dec 2026) published on GitHub as
-  pre-releases. 0.8.0 in preparation (all in `v2` on 12 Dec 2026 unless marked): the card for the sparse and spiral kinds; paths
+  pre-releases. 1.0.0 (12 Dec 2026, the first full release, prepared under the name 0.8.0), in it: the card for the sparse and spiral kinds; paths
   made for the form of `roof`, `gm-norm`, `em-norm`, `gspiral`, `gspiral-mirror` and `espiral`; the card's check
   made a true check at every size; sieve depth by cost; the proof re-check on threads; `--device auto` by a measured
   comparison for the eleven newer kinds (independently reviewed, faults fixed); the card's check and trial on the

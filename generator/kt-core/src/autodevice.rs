@@ -1,4 +1,4 @@
-//! `--device auto` for the kinds of the base, sparse and spiral families (0.8.0): the choice between the graphics
+//! `--device auto` for the kinds of the base, sparse and spiral families (1.0.0): the choice between the graphics
 //! card and the processor by a short measured comparison, as a pure function of the rates and the hunt's work.
 //!
 //! The rule (the author's): prefer the card, and take the processor only where the card cannot run the hunt or the

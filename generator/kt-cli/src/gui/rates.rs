@@ -203,7 +203,7 @@ mod tests {
         Rate { device: device.into(), sign: sign.into(), digits, rate, date: "2026-12-10".into() }
     }
 
-    /// 0.8.0: Automatic for the newer kinds with stored rates decides as a hunt does
+    /// 1.0.0: Automatic for the newer kinds with stored rates decides as a hunt does
     /// ([`kt_core::autodevice::decide`]): the card within 10% of the processor is taken, past it the processor; a
     /// short time cap is too little work to try the card; one device alone where only it is stored.
     #[test]

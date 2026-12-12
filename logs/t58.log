@@ -1,0 +1,1064 @@
+== 17:24:30 T58 start; old: kt 0.7.0; new: kt 0.7.0 (branch build)
+== 17:24:30 warm_old: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 26.683 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 27.245 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 25.867 tests/s
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.032189 s (median of [0.032189295199999995], the card, per test of a batch)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 62.45 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 62.45 s
+== 17:25:35 warm_old: exit 0, wall 65.24 s, start-up 34.794 s, tests 40, finds 0
+== 17:25:35 warm_new: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 24.532 tests/s  <- taken
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.040763 s (median of [0.040763321998073636], the card's batch trial, wall seconds per test)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 2.25 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 2.25 s
+== 17:25:38 warm_new: exit 0, wall 2.80 s, start-up 0.385 s, tests 40, finds 0
+== 17:25:38 c1_old_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.736 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.311 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 22.680 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.045618 s (median of [0.04561803275], the card, per test of a batch)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 252.11 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 252.11 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:30:10 c1_old_s1: exit 0, wall 255.01 s, start-up 21.023 s, tests 40, finds 1
+== 17:32:03 c1_old_s1: proofs of finds 112.69 s, wall less proofs 142.31 s
+== 17:32:03 c1_new_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 20.680 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.048356 s (median of [0.048355775992615584], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 1.006e-1 thread-s for 5.79 removals; a removal is worth 2.490e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.690e-1 thread-s for 5.00 removals; a removal is worth 2.668e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.303e-1 thread-s for 4.57 removals; a removal is worth 2.922e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.981e-1 thread-s for 3.85 removals; a removal is worth 3.173e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.833e-1 thread-s for 3.53 removals; a removal is worth 3.294e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 6.929e-1 thread-s for 3.11 removals; a removal is worth 3.523e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.694e-1 thread-s for 2.87 removals; a removal is worth 3.677e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.712e0 thread-s for 2.58 removals; a removal is worth 3.906e-1 thread-s): a removal would cost more than a test
+[t] depth 8388608: 62 survivors of 400, expected 715 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 3.55 s; record <path>
+t: 0 primes, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 8388608, 3.55 s
+== 17:32:07 c1_new_s1: exit 0, wall 4.05 s, start-up 0.353 s, tests 40, finds 0
+== 17:32:07 c1_new_s1: proofs of finds 0.00 s, wall less proofs 4.05 s
+== 17:32:07 c1_old_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.681 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.456 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 24.145 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.045465 s (median of [0.0454650825], the card, per test of a batch)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 253.14 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 253.14 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:36:40 c1_old_s2: exit 0, wall 255.91 s, start-up 20.794 s, tests 40, finds 1
+== 17:38:32 c1_old_s2: proofs of finds 112.56 s, wall less proofs 143.35 s
+== 17:38:32 c1_new_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 20.643 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.048443 s (median of [0.04844326605308219], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 9.992e-2 thread-s for 5.79 removals; a removal is worth 2.495e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.680e-1 thread-s for 5.00 removals; a removal is worth 2.673e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.306e-1 thread-s for 4.57 removals; a removal is worth 2.928e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.781e-1 thread-s for 3.85 removals; a removal is worth 3.179e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 7.076e-1 thread-s for 3.53 removals; a removal is worth 3.300e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 6.882e-1 thread-s for 3.11 removals; a removal is worth 3.529e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.335e-1 thread-s for 2.87 removals; a removal is worth 3.683e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.539e0 thread-s for 2.58 removals; a removal is worth 3.913e-1 thread-s): a removal would cost more than a test
+[t] depth 8388608: 62 survivors of 400, expected 715 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 3.51 s; record <path>
+t: 0 primes, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 8388608, 3.51 s
+== 17:38:36 c1_new_s2: exit 0, wall 3.95 s, start-up 0.352 s, tests 40, finds 0
+== 17:38:36 c1_new_s2: proofs of finds 0.00 s, wall less proofs 3.94 s
+== 17:38:36 c1_old_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.765 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.677 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 23.996 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.045405 s (median of [0.04540499375], the card, per test of a batch)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 252.19 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 252.19 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:43:08 c1_old_s3: exit 0, wall 254.98 s, start-up 20.839 s, tests 40, finds 1
+== 17:45:01 c1_old_s3: proofs of finds 112.63 s, wall less proofs 142.35 s
+== 17:45:01 c1_new_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device gpu --finds none --max-tests 40 --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 20.441 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.048921 s (median of [0.04892142761397689], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 1.061e-1 thread-s for 5.79 removals; a removal is worth 2.519e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.697e-1 thread-s for 5.00 removals; a removal is worth 2.699e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.361e-1 thread-s for 4.57 removals; a removal is worth 2.956e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.781e-1 thread-s for 3.85 removals; a removal is worth 3.210e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.727e-1 thread-s for 3.53 removals; a removal is worth 3.332e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 6.866e-1 thread-s for 3.11 removals; a removal is worth 3.564e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.611e-1 thread-s for 2.87 removals; a removal is worth 3.720e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.718e0 thread-s for 2.58 removals; a removal is worth 3.952e-1 thread-s): a removal would cost more than a test
+[t] depth 8388608: 62 survivors of 400, expected 715 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 42.35 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8388608, 42.35 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:46:03 c1_new_s3: exit 0, wall 42.89 s, start-up 0.341 s, tests 40, finds 1
+== 17:46:45 c1_new_s3: proofs of finds 41.79 s, wall less proofs 1.09 s
+== 17:46:45 c2_old_s1: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 26.279 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 27.275 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 25.402 tests/s
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.032421 s (median of [0.032420869600000006], the card, per test of a batch)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 62.74 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 62.74 s
+== 17:47:50 c2_old_s1: exit 0, wall 65.47 s, start-up 34.981 s, tests 40, finds 0
+== 17:47:50 c2_old_s1: proofs of finds 0.00 s, wall less proofs 65.47 s
+== 17:47:50 c2_new_s1: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 24.431 tests/s  <- taken
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.040932 s (median of [0.040932234575663536], the card's batch trial, wall seconds per test)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 2.26 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 2.26 s
+== 17:47:53 c2_new_s1: exit 0, wall 2.78 s, start-up 0.386 s, tests 40, finds 0
+== 17:47:53 c2_new_s1: proofs of finds 0.00 s, wall less proofs 2.78 s
+== 17:47:53 c2_old_s2: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 26.774 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 26.467 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 24.558 tests/s
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.033172 s (median of [0.03317239609375], the card, per test of a batch)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 33.00 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 33.00 s
+== 17:48:29 c2_old_s2: exit 0, wall 35.76 s, start-up 19.661 s, tests 40, finds 0
+== 17:48:29 c2_old_s2: proofs of finds 0.00 s, wall less proofs 35.76 s
+== 17:48:29 c2_new_s2: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 24.609 tests/s  <- taken
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.040635 s (median of [0.040634729224636124], the card's batch trial, wall seconds per test)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 2.26 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 2.26 s
+== 17:48:31 c2_new_s2: exit 0, wall 2.86 s, start-up 0.426 s, tests 40, finds 0
+== 17:48:31 c2_new_s2: proofs of finds 0.00 s, wall less proofs 2.86 s
+== 17:48:31 c2_old_s3: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 26.918 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 27.017 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 25.531 tests/s
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.032439 s (median of [0.032439218500000006], the card, per test of a batch)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 62.74 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 62.74 s
+== 17:49:37 c2_old_s3: exit 0, wall 65.53 s, start-up 35.057 s, tests 40, finds 0
+== 17:49:37 c2_old_s3: proofs of finds 0.00 s, wall less proofs 65.53 s
+== 17:49:37 c2_new_s3: kt hunt record --kind cyclo --n 11 --b-lo 20000 --b-hi 21000 --device gpu --max-tests 40 --depth 4000000 --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))+1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 64: 24.606 tests/s  <- taken
+[t] kind cyclo: b^(2^n)-b^(2^(n-1))+1, b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 21000) (1000 b), numbers of 8809-8852 digits
+[t] kind cyclo: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))+1 and b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington) and the N + 1 test (Morrison), and every twin gets a certificate that is re-checked
+[t] t_test = 0.040641 s (median of [0.04064118822238869], the card's batch trial, wall seconds per test)
+[t] depth 4000000: 94 survivors of 1000, expected 564732 tests per twin
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))+1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: test cap; total 2.25 s; record <path>
+t: 0 twins, 40 tests of the first member b^(2^n)-b^(2^(n-1))+1 (0 prime), 0 tests of later members, depth 4000000, 2.25 s
+== 17:49:40 c2_new_s3: exit 0, wall 2.77 s, start-up 0.371 s, tests 40, finds 0
+== 17:49:40 c2_new_s3: proofs of finds 0.00 s, wall less proofs 2.77 s
+== 17:49:40 c3_old_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 1
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.505692 s (median of [2.5056924, 2.4850665, 2.511152], GMP)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 241.94 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 241.94 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:53:59 c3_old_s1: exit 0, wall 242.05 s, start-up 7.518 s, tests 40, finds 1
+== 17:55:51 c3_old_s1: proofs of finds 112.52 s, wall less proofs 129.53 s
+== 17:55:51 c3_new_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 1
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.547939 s (estimated from part of a test: 8184 of about 29262 exponent bits timed, GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 9.803e-2 thread-s for 5.79 removals; a removal is worth 1.093e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.718e-1 thread-s for 5.00 removals; a removal is worth 1.171e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.337e-1 thread-s for 4.57 removals; a removal is worth 1.283e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.819e-1 thread-s for 3.85 removals; a removal is worth 1.393e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.763e-1 thread-s for 3.53 removals; a removal is worth 1.446e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 7.201e-1 thread-s for 3.11 removals; a removal is worth 1.547e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.603e-1 thread-s for 2.87 removals; a removal is worth 1.614e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.550e0 thread-s for 2.58 removals; a removal is worth 1.715e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 2.580e0 thread-s for 2.48 removals; a removal is worth 1.712e0 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 4.970e0 thread-s for 2.31 removals; a removal is worth 1.767e0 thread-s): a removal would cost more than a test
+[t] depth 33554432: 60 survivors of 400, expected 658 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 57.03 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 33554432, 57.03 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 17:57:08 c3_new_s1: exit 0, wall 57.09 s, start-up 0.744 s, tests 40, finds 1
+== 17:57:50 c3_new_s1: proofs of finds 41.93 s, wall less proofs 15.16 s
+== 17:57:50 c3_old_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 2
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.501710 s (median of [2.5199526, 2.5017099, 2.4915716], GMP)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 245.01 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 245.01 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 18:02:12 c3_old_s2: exit 0, wall 245.11 s, start-up 7.53 s, tests 40, finds 1
+== 18:04:05 c3_old_s2: proofs of finds 112.53 s, wall less proofs 132.59 s
+== 18:04:05 c3_new_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 2
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.563392 s (estimated from part of a test: 8184 of about 29262 exponent bits timed, GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 9.465e-2 thread-s for 5.79 removals; a removal is worth 1.100e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.710e-1 thread-s for 5.00 removals; a removal is worth 1.179e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.325e-1 thread-s for 4.57 removals; a removal is worth 1.291e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.802e-1 thread-s for 3.85 removals; a removal is worth 1.402e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.819e-1 thread-s for 3.53 removals; a removal is worth 1.455e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 7.124e-1 thread-s for 3.11 removals; a removal is worth 1.556e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.534e-1 thread-s for 2.87 removals; a removal is worth 1.624e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.544e0 thread-s for 2.58 removals; a removal is worth 1.726e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 3.051e0 thread-s for 2.48 removals; a removal is worth 1.723e0 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 4.975e0 thread-s for 2.31 removals; a removal is worth 1.777e0 thread-s): a removal would cost more than a test
+[t] depth 33554432: 60 survivors of 400, expected 658 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] stopped: test cap; total 22.38 s; record <path>
+t: 0 primes, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 33554432, 22.38 s
+== 18:04:27 c3_new_s2: exit 0, wall 22.46 s, start-up 0.749 s, tests 40, finds 0
+== 18:04:27 c3_new_s2: proofs of finds 0.00 s, wall less proofs 22.46 s
+== 18:04:27 c3_old_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 3
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.502570 s (median of [2.5092955, 2.5025703, 2.5018669], GMP)
+[t] depth 8136790481: 44 survivors of 400, expected 500 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 247.45 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 8136790481, 247.45 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 18:08:52 c3_old_s3: exit 0, wall 247.52 s, start-up 7.53 s, tests 40, finds 1
+== 18:10:45 c3_old_s3: proofs of finds 112.80 s, wall less proofs 134.72 s
+== 18:10:45 c3_new_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20400 --device cpu --finds none --max-tests 40 --seed 3
+[t] results folder: <path>
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20400) (400 b), numbers of 8809-8827 digits
+[t] kind cyclo-minus: a Fermat test to base 3 of b^(2^n)-b^(2^(n-1))-1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 2.543926 s (estimated from part of a test: 8184 of about 29262 exponent bits timed, GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 1.019e-1 thread-s for 5.79 removals; a removal is worth 1.092e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.708e-1 thread-s for 5.00 removals; a removal is worth 1.170e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.320e-1 thread-s for 4.57 removals; a removal is worth 1.281e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.822e-1 thread-s for 3.85 removals; a removal is worth 1.391e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.780e-1 thread-s for 3.53 removals; a removal is worth 1.444e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 6.858e-1 thread-s for 3.11 removals; a removal is worth 1.544e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.527e-1 thread-s for 2.87 removals; a removal is worth 1.612e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.567e0 thread-s for 2.58 removals; a removal is worth 1.713e0 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 2.560e0 thread-s for 2.48 removals; a removal is worth 1.710e0 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 4.938e0 thread-s for 2.31 removals; a removal is worth 1.764e0 thread-s): a removal would cost more than a test
+[t] depth 33554432: 60 survivors of 400, expected 658 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the program's own checked test does not take N- (no wrap reduces modulo it); GMP
+[t] prime proven: 20165^2048-20165^1024-1 (8816 digits)
+[t] stopped: test cap; total 61.82 s; record <path>
+t: 1 prime, 40 tests of the first member b^(2^n)-b^(2^(n-1))-1 (1 prime), 0 tests of later members, depth 33554432, 61.82 s
+  20165^2048-20165^1024-1  (8816 digits, proven): certs/t_20165_11.cert
+== 18:12:06 c3_new_s3: exit 0, wall 61.91 s, start-up 0.745 s, tests 40, finds 1
+== 18:12:48 c3_new_s3: proofs of finds 41.99 s, wall less proofs 19.92 s
+== 18:12:48 c4_gfermat_old_s1: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.060558 s (median of [0.0605229, 0.0612636, 0.060558], GMP)
+[t] depth 419430400: 842 survivors of 2000, expected 130 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] stopped: range used up; total 14.75 s; record <path>
+t: 7 primes, 842 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 419430400, 14.75 s
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+== 18:13:04 c4_gfermat_old_s1: exit 0, wall 14.82 s, start-up 0.199 s, tests 842, finds 7
+== 18:13:08 c4_gfermat_old_s1: proofs of finds 4.63 s, wall less proofs 10.19 s
+== 18:13:08 c4_gfermat_new_s1: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.060684 s (median of [0.0600006, 0.0606835, 0.0655046], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 1.006e-2 thread-s for 106.20 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 1.090e-2 thread-s for 72.56 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 7.581e-3 thread-s for 67.54 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.285e-2 thread-s for 61.42 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 1.811e-2 thread-s for 60.20 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 2.860e-2 thread-s for 53.23 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 4.773e-2 thread-s for 49.09 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 8.246e-2 thread-s for 44.24 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 1.424e-1 thread-s for 40.68 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 2.567e-1 thread-s for 37.30 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 134217728 (next stage predicted 5.215e-1 thread-s for 34.51 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 268435456 (next stage predicted 5.801e-1 thread-s for 32.14 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 536870912 (next stage predicted 4.823e-1 thread-s for 29.62 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1073741824 (next stage predicted 5.938e-1 thread-s for 27.63 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2147483648 (next stage predicted 1.019e0 thread-s for 25.87 removals; a removal is worth 6.068e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.645e0 thread-s for 24.34 removals; a removal is worth 6.068e-2 thread-s): a removal would cost more than a test
+[t] depth 2147483648: 779 survivors of 2000, expected 120 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] stopped: range used up; total 11.15 s; record <path>
+t: 7 primes, 779 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 2147483648, 11.15 s
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+== 18:13:20 c4_gfermat_new_s1: exit 0, wall 11.19 s, start-up 0.244 s, tests 779, finds 7
+== 18:13:23 c4_gfermat_new_s1: proofs of finds 2.53 s, wall less proofs 8.66 s
+== 18:13:23 c4_gfermat_old_s2: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.061268 s (median of [0.0612679, 0.061795, 0.0605365], GMP)
+[t] depth 419430400: 842 survivors of 2000, expected 130 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] stopped: range used up; total 14.15 s; record <path>
+t: 7 primes, 842 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 419430400, 14.15 s
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+== 18:13:38 c4_gfermat_old_s2: exit 0, wall 14.20 s, start-up 0.2 s, tests 842, finds 7
+== 18:13:42 c4_gfermat_old_s2: proofs of finds 4.66 s, wall less proofs 9.55 s
+== 18:13:42 c4_gfermat_new_s2: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.062467 s (median of [0.0624669, 0.0655771, 0.0611058], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 6.479e-3 thread-s for 106.20 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 7.630e-3 thread-s for 72.56 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 1.018e-2 thread-s for 67.54 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.287e-2 thread-s for 61.42 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 2.103e-2 thread-s for 60.20 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 3.032e-2 thread-s for 53.23 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 4.359e-2 thread-s for 49.09 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 8.060e-2 thread-s for 44.24 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 1.390e-1 thread-s for 40.68 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 2.587e-1 thread-s for 37.30 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 134217728 (next stage predicted 4.916e-1 thread-s for 34.51 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 268435456 (next stage predicted 4.909e-1 thread-s for 32.14 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 536870912 (next stage predicted 4.810e-1 thread-s for 29.62 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1073741824 (next stage predicted 5.891e-1 thread-s for 27.63 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2147483648 (next stage predicted 1.125e0 thread-s for 25.87 removals; a removal is worth 6.247e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.645e0 thread-s for 24.34 removals; a removal is worth 6.247e-2 thread-s): a removal would cost more than a test
+[t] depth 2147483648: 779 survivors of 2000, expected 120 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] stopped: range used up; total 12.78 s; record <path>
+t: 7 primes, 779 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 2147483648, 12.78 s
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+== 18:13:56 c4_gfermat_new_s2: exit 0, wall 12.89 s, start-up 0.246 s, tests 779, finds 7
+== 18:13:59 c4_gfermat_new_s2: proofs of finds 2.55 s, wall less proofs 10.34 s
+== 18:13:59 c4_gfermat_old_s3: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.060916 s (median of [0.0607542, 0.0609192, 0.0609157], GMP)
+[t] depth 419430400: 842 survivors of 2000, expected 130 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] stopped: range used up; total 13.76 s; record <path>
+t: 7 primes, 842 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 419430400, 13.76 s
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+== 18:14:13 c4_gfermat_old_s3: exit 0, wall 13.80 s, start-up 0.199 s, tests 842, finds 7
+== 18:14:18 c4_gfermat_old_s3: proofs of finds 4.63 s, wall less proofs 9.17 s
+== 18:14:18 c4_gfermat_new_s3: kt hunt record --kind gfermat --n 8 --b-lo 64700000 --b-hi 64704000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind gfermat: b^(2^n)+1 at n = 8; b in [64700000, 64704000) (2000 b, even only), numbers of 2000-2000 digits
+[t] kind gfermat: a Fermat test to base 3 of b^(2^n)+1 on the processor (with GMP, or in a hunt with the program's own checked test where it takes the size, any failed check repeated with GMP), then each probable prime proved on the processor with GMP by the N − 1 test (Pocklington), and every prime gets a certificate that is re-checked; in hunts with --device gpu the graphics card makes the Fermat tests of this kind at n = 11 to 23 within its limits on b
+[t] t_test = 0.060614 s (median of [0.0603339, 0.0607445, 0.0606135], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 8.517e-3 thread-s for 106.20 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 9.518e-3 thread-s for 72.56 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 7.756e-3 thread-s for 67.54 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.307e-2 thread-s for 61.42 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 2.263e-2 thread-s for 60.20 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 2.923e-2 thread-s for 53.23 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 4.397e-2 thread-s for 49.09 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 9.860e-2 thread-s for 44.24 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 1.366e-1 thread-s for 40.68 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 2.571e-1 thread-s for 37.30 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 134217728 (next stage predicted 4.907e-1 thread-s for 34.51 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 268435456 (next stage predicted 5.044e-1 thread-s for 32.14 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 536870912 (next stage predicted 5.359e-1 thread-s for 29.62 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1073741824 (next stage predicted 5.815e-1 thread-s for 27.63 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2147483648 (next stage predicted 1.100e0 thread-s for 25.87 removals; a removal is worth 6.061e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 1.646e0 thread-s for 24.34 removals; a removal is worth 6.061e-2 thread-s): a removal would cost more than a test
+[t] depth 2147483648: 779 survivors of 2000, expected 120 tests per prime
+[t] Fermat tests of b^(2^n)+1: the program's own checked test does not take this window (it takes b up to 4194304 at n = 8); GMP
+[t] prime proven: 64701358^256+1 (2000 digits)
+[t] prime proven: 64700268^256+1 (2000 digits)
+[t] prime proven: 64702230^256+1 (2000 digits)
+[t] prime proven: 64703654^256+1 (2000 digits)
+[t] prime proven: 64701972^256+1 (2000 digits)
+[t] prime proven: 64700836^256+1 (2000 digits)
+[t] prime proven: 64703074^256+1 (2000 digits)
+[t] stopped: range used up; total 11.08 s; record <path>
+t: 7 primes, 779 tests of the first member b^(2^n)+1 (7 prime), 0 tests of later members, depth 2147483648, 11.08 s
+  64701358^256+1  (2000 digits, proven): certs/t_64701358_8.cert
+  64700268^256+1  (2000 digits, proven): certs/t_64700268_8.cert
+  64702230^256+1  (2000 digits, proven): certs/t_64702230_8.cert
+  64703654^256+1  (2000 digits, proven): certs/t_64703654_8.cert
+  64701972^256+1  (2000 digits, proven): certs/t_64701972_8.cert
+  64700836^256+1  (2000 digits, proven): certs/t_64700836_8.cert
+  64703074^256+1  (2000 digits, proven): certs/t_64703074_8.cert
+== 18:14:30 c4_gfermat_new_s3: exit 0, wall 11.19 s, start-up 0.238 s, tests 779, finds 7
+== 18:14:32 c4_gfermat_new_s3: proofs of finds 2.48 s, wall less proofs 8.71 s
+== 18:14:32 c4_roof_old_s1: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor only, with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. The graphics card does not take this kind
+[t] t_test = 0.032775 s (median of [0.0336198, 0.0326313, 0.0327749], GMP)
+[t] depth 235929600: 551 survivors of 6000, expected 101 tests per prime
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.02 s; record <path>
+t: 8 primes, 551 tests, depth 235929600, 6061 checks of the squarings (0 failed), 4.02 s
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+== 18:14:37 c4_roof_old_s1: exit 0, wall 4.05 s, start-up 0.116 s, tests 551, finds 8
+== 18:14:37 c4_roof_old_s1: proofs of finds 0.68 s, wall less proofs 3.36 s
+== 18:14:37 c4_roof_new_s1: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. With --device gpu the graphics card makes the power of each test (under the Gerbicz-Li check, the base chosen on the processor); a prime it reports is recorded only when its certificate is confirmed with GMP, and a number it refuses or fails is tested on the processor
+[t] t_test = 0.033109 s (median of [0.0329217, 0.0331086, 0.0333517], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 2.272e-2 thread-s for 54.98 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.734e-2 thread-s for 48.57 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 4.356e-2 thread-s for 44.06 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.771e-2 thread-s for 39.35 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.872e-2 thread-s for 35.66 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 8.772e-2 thread-s for 32.22 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.895e-2 thread-s for 29.43 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.646e-1 thread-s for 27.16 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 2.333e-1 thread-s for 25.28 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 4.395e-1 thread-s for 23.23 removals; a removal is worth 3.311e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 7.695e-1 thread-s for 21.55 removals; a removal is worth 3.311e-2 thread-s): a removal would cost more than a test
+[t] depth 67108864: 582 survivors of 6000, expected 108 tests per prime
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.58 s; record <path>
+t: 8 primes, 582 tests, depth 67108864, 6402 checks of the squarings (0 failed), 4.58 s
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+== 18:14:42 c4_roof_new_s1: exit 0, wall 4.65 s, start-up 0.141 s, tests 582, finds 8
+== 18:14:43 c4_roof_new_s1: proofs of finds 0.70 s, wall less proofs 3.95 s
+== 18:14:43 c4_roof_old_s2: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor only, with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. The graphics card does not take this kind
+[t] t_test = 0.032729 s (median of [0.0335171, 0.0327289, 0.0326294], GMP)
+[t] depth 235929600: 551 survivors of 6000, expected 101 tests per prime
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.08 s; record <path>
+t: 8 primes, 551 tests, depth 235929600, 6061 checks of the squarings (0 failed), 4.08 s
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+== 18:14:48 c4_roof_old_s2: exit 0, wall 4.15 s, start-up 0.115 s, tests 551, finds 8
+== 18:14:48 c4_roof_old_s2: proofs of finds 0.68 s, wall less proofs 3.47 s
+== 18:14:48 c4_roof_new_s2: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. With --device gpu the graphics card makes the power of each test (under the Gerbicz-Li check, the base chosen on the processor); a prime it reports is recorded only when its certificate is confirmed with GMP, and a number it refuses or fails is tested on the processor
+[t] t_test = 0.032702 s (median of [0.0327018, 0.0326421, 0.0335852], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 2.514e-2 thread-s for 54.98 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.940e-2 thread-s for 48.57 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 4.127e-2 thread-s for 44.06 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 7.106e-2 thread-s for 39.35 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 7.426e-2 thread-s for 35.66 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 7.376e-2 thread-s for 32.22 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.905e-2 thread-s for 29.43 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.531e-1 thread-s for 27.16 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 2.301e-1 thread-s for 25.28 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 5.416e-1 thread-s for 23.23 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 9.850e-1 thread-s for 21.55 removals; a removal is worth 3.270e-2 thread-s): a removal would cost more than a test
+[t] depth 67108864: 582 survivors of 6000, expected 108 tests per prime
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.54 s; record <path>
+t: 8 primes, 582 tests, depth 67108864, 6402 checks of the squarings (0 failed), 4.54 s
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+== 18:14:53 c4_roof_new_s2: exit 0, wall 4.65 s, start-up 0.14 s, tests 582, finds 8
+== 18:14:54 c4_roof_new_s2: proofs of finds 0.69 s, wall less proofs 3.96 s
+== 18:14:54 c4_roof_old_s3: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor only, with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. The graphics card does not take this kind
+[t] t_test = 0.033137 s (median of [0.0333389, 0.0329292, 0.0331372], GMP)
+[t] depth 235929600: 551 survivors of 6000, expected 101 tests per prime
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.07 s; record <path>
+t: 8 primes, 551 tests, depth 235929600, 6061 checks of the squarings (0 failed), 4.07 s
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+== 18:14:58 c4_roof_old_s3: exit 0, wall 4.14 s, start-up 0.116 s, tests 551, finds 8
+== 18:14:59 c4_roof_old_s3: proofs of finds 0.70 s, wall less proofs 3.44 s
+== 18:14:59 c4_roof_new_s3: kt hunt record --kind roof --m 2490 --k-lo 2379852357570600000 --k-hi 2379852357570618000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind roof: 2^(2m)-k*2^m+1 at m = 2490; k in [2379852357570600000, 2379852357570618000) (6000 k, multiples of 3), numbers of 1500-1500 digits
+[t] kind roof runs on the processor with GMP: one test per candidate, Proth's test, which is also the proof (every squaring under the Gerbicz check); every prime gets a certificate that is re-checked by a second route. With --device gpu the graphics card makes the power of each test (under the Gerbicz-Li check, the base chosen on the processor); a prime it reports is recorded only when its certificate is confirmed with GMP, and a number it refuses or fails is tested on the processor
+[t] t_test = 0.032701 s (median of [0.0328504, 0.0326965, 0.0327013], GMP)
+[t] cost rule: next stage to 131072 (next stage predicted 2.538e-2 thread-s for 54.98 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.565e-2 thread-s for 48.57 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 4.100e-2 thread-s for 44.06 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 6.921e-2 thread-s for 39.35 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 6.789e-2 thread-s for 35.66 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 8.183e-2 thread-s for 32.22 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 8388608 (next stage predicted 8.748e-2 thread-s for 29.43 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 16777216 (next stage predicted 1.466e-1 thread-s for 27.16 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 33554432 (next stage predicted 2.267e-1 thread-s for 25.28 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 67108864 (next stage predicted 4.149e-1 thread-s for 23.23 removals; a removal is worth 3.270e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 7.390e-1 thread-s for 21.55 removals; a removal is worth 3.270e-2 thread-s): a removal would cost more than a test
+[t] depth 67108864: 582 survivors of 6000, expected 108 tests per prime
+[t] prime proven: 2^4980-2379852357570617952*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570604467*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610704*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570606066*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608889*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570608697*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570610515*2^2490+1 (1500 digits)
+[t] prime proven: 2^4980-2379852357570603780*2^2490+1 (1500 digits)
+[t] stopped: range used up; total 4.57 s; record <path>
+t: 8 primes, 582 tests, depth 67108864, 6402 checks of the squarings (0 failed), 4.57 s
+  2^4980-2379852357570617952*2^2490+1  (1500 digits, proven): certs/t_2379852357570617952_2490.cert
+  2^4980-2379852357570604467*2^2490+1  (1500 digits, proven): certs/t_2379852357570604467_2490.cert
+  2^4980-2379852357570610704*2^2490+1  (1500 digits, proven): certs/t_2379852357570610704_2490.cert
+  2^4980-2379852357570606066*2^2490+1  (1500 digits, proven): certs/t_2379852357570606066_2490.cert
+  2^4980-2379852357570608889*2^2490+1  (1500 digits, proven): certs/t_2379852357570608889_2490.cert
+  2^4980-2379852357570608697*2^2490+1  (1500 digits, proven): certs/t_2379852357570608697_2490.cert
+  2^4980-2379852357570610515*2^2490+1  (1500 digits, proven): certs/t_2379852357570610515_2490.cert
+  2^4980-2379852357570603780*2^2490+1  (1500 digits, proven): certs/t_2379852357570603780_2490.cert
+== 18:15:04 c4_roof_new_s3: exit 0, wall 4.65 s, start-up 0.14 s, tests 582, finds 8
+== 18:15:05 c4_roof_new_s3: proofs of finds 0.69 s, wall less proofs 3.96 s
+== 18:15:05 c4_gmult_old_s1: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor only, with GMP: a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication). A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again. The graphics card does not take this kind
+[t] t_test = 0.011924 s (median of [0.0119631, 0.0114946, 0.0119241], GMP probable-prime test)
+[t] depth 104857600: 298 survivors of 3000
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 1.97 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 298 tests, depth 104857600, 298 checks of the squarings (0 failed), 1.97 s
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+== 18:15:07 c4_gmult_old_s1: exit 0, wall 2.03 s, start-up 0.052 s, tests 298, finds 3
+== 18:15:10 c4_gmult_old_s1: proofs of finds 2.18 s, wall less proofs -0.15 s
+== 18:15:10 c4_gmult_new_s1: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 1
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor with GMP, or with --device gpu its probable-prime tests on the graphics card (a number the card refuses or fails on the processor, and each probable prime of the card confirmed with GMP): a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication), always on the processor. A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again
+[t] t_test = 0.011463 s (median of [0.0117646, 0.0114633, 0.0112275], GMP probable-prime test)
+[t] cost rule: next stage to 131072 (next stage predicted 3.438e-2 thread-s for 29.70 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 4.913e-2 thread-s for 26.78 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 8.739e-2 thread-s for 24.16 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.603e-1 thread-s for 21.52 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 1.622e-1 thread-s for 19.66 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 1.649e-1 thread-s for 18.04 removals; a removal is worth 1.146e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 2.317e-1 thread-s for 16.47 removals; a removal is worth 1.146e-2 thread-s): a removal would cost more than a test
+[t] depth 4194304: 379 survivors of 3000
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 2.18 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 379 tests, depth 4194304, 379 checks of the squarings (0 failed), 2.18 s
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+== 18:15:12 c4_gmult_new_s1: exit 0, wall 2.23 s, start-up 0.063 s, tests 379, finds 3
+== 18:15:15 c4_gmult_new_s1: proofs of finds 2.20 s, wall less proofs 0.03 s
+== 18:15:15 c4_gmult_old_s2: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor only, with GMP: a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication). A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again. The graphics card does not take this kind
+[t] t_test = 0.011290 s (median of [0.011662, 0.0112896, 0.0112495], GMP probable-prime test)
+[t] depth 104857600: 298 survivors of 3000
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 2.01 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 298 tests, depth 104857600, 298 checks of the squarings (0 failed), 2.01 s
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+== 18:15:17 c4_gmult_old_s2: exit 0, wall 2.13 s, start-up 0.051 s, tests 298, finds 3
+== 18:15:19 c4_gmult_old_s2: proofs of finds 2.19 s, wall less proofs -0.06 s
+== 18:15:19 c4_gmult_new_s2: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 2
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor with GMP, or with --device gpu its probable-prime tests on the graphics card (a number the card refuses or fails on the processor, and each probable prime of the card confirmed with GMP): a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication), always on the processor. A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again
+[t] t_test = 0.011272 s (median of [0.0113763, 0.0112718, 0.0112275], GMP probable-prime test)
+[t] cost rule: next stage to 131072 (next stage predicted 3.677e-2 thread-s for 29.70 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 4.836e-2 thread-s for 26.78 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 8.587e-2 thread-s for 24.16 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.608e-1 thread-s for 21.52 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 1.667e-1 thread-s for 19.66 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 1.625e-1 thread-s for 18.04 removals; a removal is worth 1.127e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 2.245e-1 thread-s for 16.47 removals; a removal is worth 1.127e-2 thread-s): a removal would cost more than a test
+[t] depth 4194304: 379 survivors of 3000
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 1.92 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 379 tests, depth 4194304, 379 checks of the squarings (0 failed), 1.92 s
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+== 18:15:22 c4_gmult_new_s2: exit 0, wall 2.03 s, start-up 0.063 s, tests 379, finds 3
+== 18:15:24 c4_gmult_new_s2: proofs of finds 2.17 s, wall less proofs -0.14 s
+== 18:15:24 c4_gmult_old_s3: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor only, with GMP: a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication). A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again. The graphics card does not take this kind
+[t] t_test = 0.011294 s (median of [0.0117354, 0.011232, 0.011294], GMP probable-prime test)
+[t] depth 104857600: 298 survivors of 3000
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 2.08 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 298 tests, depth 104857600, 298 checks of the squarings (0 failed), 2.08 s
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+== 18:15:27 c4_gmult_old_s3: exit 0, wall 2.13 s, start-up 0.051 s, tests 298, finds 3
+== 18:15:29 c4_gmult_old_s3: proofs of finds 2.20 s, wall less proofs -0.07 s
+== 18:15:29 c4_gmult_new_s3: kt hunt record --kind gmult --l 64 --b 63435988 --j 1 --a-lo 7340000 --a-hi 7343000 --device cpu --finds none --seed 3
+[t] results folder: <path>
+[t] kind gmult: |(1+i)^j*(a+bi)^L-i|^2 at L = 64, b = 63435988, j = 1; a in [7340000, 7343000) (3000 a), numbers of 1000-1000 digits
+[t] kind gmult runs on the processor with GMP, or with --device gpu its probable-prime tests on the graphics card (a number the card refuses or fails on the processor, and each probable prime of the card confirmed with GMP): a probable-prime test per candidate (Fermat, under the Gerbicz-Li check), then for each probable prime an elliptic-curve proof (Goldwasser–Kilian, a curve with complex multiplication), always on the processor. A proof costs about forty tests of the same size in short trials; not yet measured in a recorded test. A probable prime on a line where c*z^L is a whole number times a unit (the axes and diagonals; six lines on the triangular grid) cannot be proved by this method unless the power of the ramified prime is odd, and is then reported 'not proved', not as a find. Every proved prime gets a certificate that is checked again
+[t] t_test = 0.011400 s (median of [0.0114263, 0.0114001, 0.0112517], GMP probable-prime test)
+[t] cost rule: next stage to 131072 (next stage predicted 3.668e-2 thread-s for 29.70 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 4.781e-2 thread-s for 26.78 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 8.865e-2 thread-s for 24.16 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 1048576 (next stage predicted 1.620e-1 thread-s for 21.52 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 2097152 (next stage predicted 1.583e-1 thread-s for 19.66 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 4194304 (next stage predicted 1.595e-1 thread-s for 18.04 removals; a removal is worth 1.140e-2 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 2.292e-1 thread-s for 16.47 removals; a removal is worth 1.140e-2 thread-s): a removal would cost more than a test
+[t] depth 4194304: 379 survivors of 3000
+[t] prime proven: |(1+i)^1*(7342029+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7341525+63435988i)^64-i|^2 (1000 digits)
+[t] prime proven: |(1+i)^1*(7342826+63435988i)^64-i|^2 (1000 digits)
+[t] stopped: range used up; total 2.01 s; record <path>
+t: 3 primes proved, 0 probable primes not proved by this method, 379 tests, depth 4194304, 379 checks of the squarings (0 failed), 2.01 s
+  |(1+i)^1*(7342029+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342029_63435988_64.cert
+  |(1+i)^1*(7341525+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7341525_63435988_64.cert
+  |(1+i)^1*(7342826+63435988i)^64-i|^2  (1000 digits, proven): certs/t_7342826_63435988_64.cert
+== 18:15:32 c4_gmult_new_s3: exit 0, wall 2.13 s, start-up 0.064 s, tests 379, finds 3
+== 18:15:34 c4_gmult_new_s3: proofs of finds 2.18 s, wall less proofs -0.04 s
+== 18:15:34 c5_old_s1: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 1
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 233.039 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.329 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 242.181 tests/s
+[t] record mode: K odd in [592181822970, 594181822970) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004110 s (NVIDIA GeForce RTX 4070: 243.329 tests/s in its trial)
+[t] depth 137438953472: 1266025 survivors of 1000000000, expected 63507 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 136.76 s; record <path>
+t: 0 twins, 300 -1 tests, 2 +1 tests, 2 -1 primes, depth 137438953472, 136.76 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.329 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 2 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:17:53 c5_old_s1: exit 0, wall 138.95 s, start-up 2.039 s, tests 300, finds 0
+== 18:17:53 c5_old_s1: proofs of finds 0.00 s, wall less proofs 138.95 s
+== 18:17:53 c5_new_s1: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 1
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 237.847 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.497 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 240.242 tests/s
+[t] record mode: K odd in [592181822970, 594181822970) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004107 s (NVIDIA GeForce RTX 4070: 243.497 tests/s in its trial)
+[t] depth 1099511627776: 1083325 survivors of 1000000000, expected 54338 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 701.60 s; record <path>
+t: 0 twins, 300 -1 tests, 0 +1 tests, 0 -1 primes, depth 1099511627776, 701.60 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.497 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 0 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:29:37 c5_new_s1: exit 0, wall 703.87 s, start-up 2.046 s, tests 300, finds 0
+== 18:29:37 c5_new_s1: proofs of finds 0.00 s, wall less proofs 703.87 s
+== 18:29:37 c5_old_s2: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 2
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 237.482 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.040 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 241.993 tests/s
+[t] record mode: K odd in [724043092004, 726043092004) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004115 s (NVIDIA GeForce RTX 4070: 243.040 tests/s in its trial)
+[t] depth 137438953472: 1264704 survivors of 1000000000, expected 63509 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 133.80 s; record <path>
+t: 0 twins, 300 -1 tests, 1 +1 tests, 1 -1 primes, depth 137438953472, 133.80 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.040 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 1 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:31:53 c5_old_s2: exit 0, wall 136.03 s, start-up 2.057 s, tests 300, finds 0
+== 18:31:53 c5_old_s2: proofs of finds 0.00 s, wall less proofs 136.03 s
+== 18:31:53 c5_new_s2: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 2
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 237.659 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.097 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 241.359 tests/s
+[t] record mode: K odd in [724043092004, 726043092004) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004114 s (NVIDIA GeForce RTX 4070: 243.097 tests/s in its trial)
+[t] depth 1099511627776: 1081687 survivors of 1000000000, expected 54340 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 706.74 s; record <path>
+t: 0 twins, 300 -1 tests, 1 +1 tests, 1 -1 primes, depth 1099511627776, 706.74 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.097 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 1 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:43:42 c5_new_s2: exit 0, wall 708.87 s, start-up 2.034 s, tests 300, finds 0
+== 18:43:42 c5_new_s2: proofs of finds 0.00 s, wall less proofs 708.87 s
+== 18:43:42 c5_old_s3: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 3
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 237.859 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.388 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 243.198 tests/s
+[t] record mode: K odd in [938278253758, 940278253758) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004109 s (NVIDIA GeForce RTX 4070: 243.388 tests/s in its trial)
+[t] depth 137438953472: 1266643 survivors of 1000000000, expected 63512 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 132.72 s; record <path>
+t: 0 twins, 300 -1 tests, 0 +1 tests, 0 -1 primes, depth 137438953472, 132.72 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.388 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 0 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:45:56 c5_old_s3: exit 0, wall 134.85 s, start-up 2.05 s, tests 300, finds 0
+== 18:45:56 c5_old_s3: proofs of finds 0.00 s, wall less proofs 134.85 s
+== 18:45:56 c5_new_s3: kt hunt record --digits 5000 --device gpu --finds none --max-tests 300 --seed 3
+[t] results folder: <path>
+[t] passed: kernels at m = 16568 (5000 digits, K*2^m-1): squarings, products and edges as the model, 2,000 squarings as GMP
+[t] the card's arithmetic at this size: d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 236.958 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 243.415 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 242.412 tests/s
+[t] record mode: K odd in [938278253758, 940278253758) (1000000000 odd K of 40 bits), m = 16568, pairs of 5000-5000 digits
+[t] t_test = 0.004108 s (NVIDIA GeForce RTX 4070: 243.415 tests/s in its trial)
+[t] depth 1099511627776: 1083694 survivors of 1000000000, expected 54343 tests per twin
+[t] tests on NVIDIA GeForce RTX 4070 in batches of 1024: prepared, run and judged at once
+[t] stopped: test cap; total 703.23 s; record <path>
+t: 0 twins, 300 -1 tests, 1 +1 tests, 1 -1 primes, depth 1099511627776, 703.23 s
+NVIDIA GeForce RTX 4070: batch 1024, 243.415 tests/s in its batch trial, arithmetic d = 17, length 2^12, outer passes [], 12 local stages, work group 256
+checked: 300 Gerbicz checks, 0 failed, 1 probable primes on the -1 side, 0 of them pseudoprimes
+== 18:57:42 c5_new_s3: exit 0, wall 705.57 s, start-up 2.138 s, tests 300, finds 0
+== 18:57:42 c5_new_s3: proofs of finds 0.00 s, wall less proofs 705.57 s
+== 18:57:42 c6_old_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.559 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.514 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 24.075 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.174310 s (median of [0.174310028], the card, per test of a batch)
+[t] depth 8136790481: 9 survivors of 100, expected 499 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 114.57 s; record <path>
+t: 0 primes, 9 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 8136790481, 114.57 s
+== 18:59:39 c6_old_s1: exit 0, wall 117.29 s, start-up 20.04 s, tests 9, finds 0
+== 18:59:39 c6_old_s1: proofs of finds 0.00 s, wall less proofs 117.29 s
+== 18:59:39 c6_new_s1: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 1
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 128: 26.598 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.037597 s (median of [0.03759733659968963], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 1.255e-1 thread-s for 1.58 removals; a removal is worth 4.512e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.146e-1 thread-s for 1.30 removals; a removal is worth 4.512e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.984e-1 thread-s for 1.20 removals; a removal is worth 4.512e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 7.529e-1 thread-s for 1.05 removals; a removal is worth 4.512e-1 thread-s): a removal would cost more than a test
+[t] depth 524288: 21 survivors of 100, expected 865 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 3.10 s; record <path>
+t: 0 primes, 21 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 524288, 3.10 s
+== 18:59:45 c6_new_s1: exit 0, wall 5.38 s, start-up 2.191 s, tests 21, finds 0
+== 18:59:45 c6_new_s1: proofs of finds 0.00 s, wall less proofs 5.38 s
+== 18:59:45 c6_old_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.528 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.464 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 23.673 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.174953 s (median of [0.174952894], the card, per test of a batch)
+[t] depth 8136790481: 9 survivors of 100, expected 499 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 114.24 s; record <path>
+t: 0 primes, 9 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 8136790481, 114.24 s
+== 19:01:42 c6_old_s2: exit 0, wall 117.07 s, start-up 20.169 s, tests 9, finds 0
+== 19:01:42 c6_old_s2: proofs of finds 0.00 s, wall less proofs 117.07 s
+== 19:01:42 c6_new_s2: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 2
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 128: 29.554 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.033837 s (median of [0.0338367319536601], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 1.271e-1 thread-s for 1.58 removals; a removal is worth 4.060e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.132e-1 thread-s for 1.30 removals; a removal is worth 4.060e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 3.982e-1 thread-s for 1.20 removals; a removal is worth 4.060e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 7.528e-1 thread-s for 1.05 removals; a removal is worth 4.060e-1 thread-s): a removal would cost more than a test
+[t] depth 524288: 21 survivors of 100, expected 865 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 3.09 s; record <path>
+t: 0 primes, 21 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 524288, 3.09 s
+== 19:01:45 c6_new_s2: exit 0, wall 3.62 s, start-up 0.41 s, tests 21, finds 0
+== 19:01:45 c6_new_s2: proofs of finds 0.00 s, wall less proofs 3.62 s
+== 19:01:45 c6_old_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 512: 24.415 tests/s  <- taken
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 1024: 23.651 tests/s
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 2048: 23.963 tests/s
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.174790 s (median of [0.17478982099999998], the card, per test of a batch)
+[t] depth 8136790481: 9 survivors of 100, expected 499 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 113.95 s; record <path>
+t: 0 primes, 9 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 8136790481, 113.95 s
+== 19:03:42 c6_old_s3: exit 0, wall 116.73 s, start-up 20.092 s, tests 9, finds 0
+== 19:03:42 c6_old_s3: proofs of finds 0.00 s, wall less proofs 116.73 s
+== 19:03:42 c6_new_s3: kt hunt record --kind cyclo-minus --n 11 --b-lo 20000 --b-hi 20100 --device gpu --finds none --seed 3
+[t] results folder: <path>
+[t] the graphics card NVIDIA GeForce RTX 4070 passed its check of b^(2^n)-b^(2^(n-1))-1 at n = 11, b = 20000 (64 steps against GMP)
+[t] the card's arithmetic at this size: base b digits, two primes, length 2^12, outer passes [], 12 local stages, work group 256
+[t] batch trial on NVIDIA GeForce RTX 4070: batch 128: 28.897 tests/s  <- taken
+[t] kind cyclo-minus: b^(2^n)-b^(2^(n-1))-1 at n = 11; b in [20000, 20100) (100 b), numbers of 8809-8813 digits
+[t] kind cyclo-minus: the Fermat tests to base 3 of b^(2^n)-b^(2^(n-1))-1 run on the graphics card NVIDIA GeForce RTX 4070 (its own checked test, exact arithmetic, where it takes n and b; any failed check, and every b it does not take, on the processor), then each probable prime proved on the processor with GMP by the N + 1 test (Morrison), and every prime gets a certificate that is re-checked
+[t] t_test = 0.034606 s (median of [0.034605548413420374], the card's batch trial, wall seconds per test)
+[t] cost rule: next stage to 131072 (next stage predicted 1.253e-1 thread-s for 1.58 removals; a removal is worth 4.153e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 262144 (next stage predicted 2.134e-1 thread-s for 1.30 removals; a removal is worth 4.153e-1 thread-s): a removal costs less than a test
+[t] cost rule: next stage to 524288 (next stage predicted 4.007e-1 thread-s for 1.20 removals; a removal is worth 4.153e-1 thread-s): a removal costs less than a test
+[t] cost rule: the sieve stops here (next stage predicted 7.528e-1 thread-s for 1.05 removals; a removal is worth 4.153e-1 thread-s): a removal would cost more than a test
+[t] depth 524288: 21 survivors of 100, expected 865 tests per prime
+[t] Fermat tests of b^(2^n)-b^(2^(n-1))-1: the graphics card NVIDIA GeForce RTX 4070 (exact arithmetic, checked), the b it does not take on the processor
+[t] stopped: range used up; total 3.13 s; record <path>
+t: 0 primes, 21 tests of the first member b^(2^n)-b^(2^(n-1))-1 (0 prime), 0 tests of later members, depth 524288, 3.13 s
+== 19:03:46 c6_new_s3: exit 0, wall 3.70 s, start-up 0.405 s, tests 21, finds 0
+== 19:03:46 c6_new_s3: proofs of finds 0.00 s, wall less proofs 3.70 s
+== 19:03:46 T58 done

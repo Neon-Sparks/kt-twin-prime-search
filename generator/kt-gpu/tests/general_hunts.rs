@@ -1,4 +1,4 @@
-//! The hunts of the sparse and spiral kinds on the card's general engine (0.8.0): for each of the seven kinds a small
+//! The hunts of the sparse and spiral kinds on the card's general engine (1.0.0): for each of the seven kinds a small
 //! hunt on the card and on the processor over a range with known primes gives the same record apart from the times
 //! and the device's fields (finds, positions, digits, certificates apart from the lines of the run, "not proved"
 //! lines, counts of tests and primes); the pre-hunt check against GMP; numbers the card refuses, tested on the

@@ -1869,7 +1869,7 @@ fn base_card_open(
             .map_err(|e| wrap(format!("the graphics card {name} failed its check of {} at the hunt's size ({e})", mj.label())))?;
         human(&format!("[{tag}] the graphics card {name} passed its check of {} at n = {}, b = {bj} (64 steps against GMP)", mj.label(), plan.n));
     }
-    // 0.8.0: the trial tries no batch larger than the tests the hunt can make, for a time in proportion to them.
+    // 1.0.0: the trial tries no batch larger than the tests the hunt can make, for a time in proportion to them.
     let most = kt_core::basehunt::tests_ahead(&plan, cfg.twins, cfg.max_tests);
     let report = kt_gpu::base::base_trial(&mut card, m, b0, plan.n, 1.0, usize::try_from(most).unwrap_or(usize::MAX))?;
     human(&format!("[{tag}] the card's arithmetic at this size: {}", report.arith));
@@ -3509,7 +3509,7 @@ mod tests {
         let j = front::kinds_json();
         let roof = j["kinds"].as_array().unwrap().iter().find(|k| k["name"] == "roof").unwrap().clone();
         assert_eq!((roof["count"].as_u64(), roof["devices"].clone(), roof["sparse"].as_bool()), (Some(1), json!(["cpu", "gpu"]), Some(true)));
-        // 0.8.0: the card's limits are the general engine's: from 20 digits (64 bits) to its largest number, every test.
+        // 1.0.0: the card's limits are the general engine's: from 20 digits (64 bits) to its largest number, every test.
         let (bits, digits) = front::general_card_bits();
         assert!(bits > 1_000_000 && digits == (bits as f64 * std::f64::consts::LOG10_2) as u64, "{bits} {digits}");
         assert_eq!(roof["limits"]["gpu"], json!({ "digits_min": 20, "digits_max": digits, "bits_max": bits, "applies_to": "every test" }));
@@ -3555,7 +3555,7 @@ mod tests {
         assert!(prove_sparse(&ROOF, 4, 4, None, &dir).is_err(), "k = 4 is not a multiple of 3");
         assert!(prove_sparse(&GM_NORM, 0, 9, None, &dir).is_err(), "p = 9 is not prime");
         std::fs::remove_dir_all(&dir).ok();
-        // 0.8.0: the card is taken for an estimate (here with a rate given: no card is opened).
+        // 1.0.0: the card is taken for an estimate (here with a rate given: no card is opened).
         let (a, _) = record(&["kt", "hunt", "record", "--kind", "roof", "--digits", "200", "--device", "gpu"]);
         let (t, spec) = sparse_request(&ROOF, &a).unwrap();
         let ask = |device: &str, rate: Option<f64>| front::SparseEstimateAsk {
@@ -3630,13 +3630,13 @@ mod tests {
             until_stopped: false,
             card: 0,
         };
-        // 0.8.0: an estimate on the card with its rate given.
+        // 1.0.0: an estimate on the card with its rate given.
         let v = front::estimate_sparse(&ask("gpu"), &mut |_| {}).unwrap();
         assert_eq!((v["device"].as_str(), v["threads"].clone()), (Some("gpu"), serde_json::Value::Null), "{v}");
         let v = front::estimate_sparse(&ask("auto"), &mut |_| {}).unwrap();
         assert_eq!((v["kind"].as_str(), v["digits"].as_u64()), (Some("em-norm"), Some(300)));
         assert!(v["formula"].as_str().unwrap().starts_with("em-norm: ") && v["formula"].as_str().unwrap().contains("6p"), "{v}");
-        // 0.5.0 (T57): over every prime p of the window, sieved to the depth of the estimate (0.8.0: the hunt's cost rule at the rate given); a window sized by the
+        // 0.5.0 (T57): over every prime p of the window, sieved to the depth of the estimate (1.0.0: the hunt's cost rule at the rate given); a window sized by the
         // digits is narrow, so this is near 1 / the heuristic's chance at its middle p.
         let p = kt_core::sparsehunt::plan_sparse(&t, &spec).unwrap();
         let depth = v["depth"].as_u64().unwrap();
@@ -3707,7 +3707,7 @@ mod tests {
         assert!(v["rate"].is_null() && v["seconds_per_find"].is_null() && v["chance"].is_null(), "{v}");
         let ask = |device: &str, rate: Option<f64>| ask(&t, spec, device, rate, true);
         let v = front::estimate_base(&ask("auto", Some(10.0)), &mut |_| {}).unwrap();
-        // 0.8.0: the depth of the hunt's cost rule, by the same sieve and decision (V = threads / rate here).
+        // 1.0.0: the depth of the hunt's cost rule, by the same sieve and decision (V = threads / rate here).
         assert_eq!((v["device"].as_str(), v["digits"].as_u64(), v["depth_source"].as_str()), (Some("cpu"), Some(50), Some("cost rule")));
         let rule = v["depth_rule"].as_str().unwrap();
         assert!(rule.starts_with(kt_core::costdepth::COST_RULE) && rule.contains("V = 0.400000 thread-s") && rule.contains("a target of 1 finds"), "{rule}");

@@ -423,7 +423,7 @@ pub fn form_from_json(v: &Value) -> Result<HuntForm, Vec<FieldError>> {
                 _ => {}
             }
         }
-        // A kind of the sparse or spiral family on the card (0.8.0): up to the general engine's largest number (the
+        // A kind of the sparse or spiral family on the card (1.0.0): up to the general engine's largest number (the
         // hunt checks its window's numbers again when it starts).
         if (any.sparse().is_some() || any.spiral().is_some()) && device == "gpu" {
             let (_, most) = crate::front::general_card_bits();
@@ -870,7 +870,7 @@ mod tests {
         assert!(e[0].message.contains("no b"), "{e:?}");
     }
 
-    /// 0.8.0 review: a kind of the sparse or spiral family on the card is taken up to the general engine's largest
+    /// 1.0.0 review: a kind of the sparse or spiral family on the card is taken up to the general engine's largest
     /// number and refused above it on the device field, with the words of the window; Automatic is not refused.
     #[test]
     fn the_card_for_the_sparse_and_spiral_kinds() {

@@ -1,4 +1,4 @@
-//! `--device auto` for the hunts of the base, sparse and spiral families (0.8.0): the processor's rate and the card's
+//! `--device auto` for the hunts of the base, sparse and spiral families (1.0.0): the processor's rate and the card's
 //! short trial measured, and the choice made by [`kt_core::autodevice::decide`]. A resumed tag keeps the device of
 //! its last session (the card where it still runs the hunt), as a resumed tag of K·2^m ± 1 keeps its stored trials;
 //! the user changes it with `--device cpu` or `gpu`.

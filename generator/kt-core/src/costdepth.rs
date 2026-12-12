@@ -37,7 +37,7 @@ doubling, while the predicted thread-seconds per removed candidate are below V x
 a card its seconds per test times the threads; f the share of survivors the hunt will test) and the sieve stays within \
 half the predicted time of the tests; bounds 2^16 to 2^62; every window sieved to the first window's depth";
 
-/// The prefix of the fixed rule's text in records written before 0.8.0 (`fixed rule of the base family: ...`).
+/// The prefix of the fixed rule's text in records written before 1.0.0 (`fixed rule of the base family: ...`).
 pub const OLD_RULE_PREFIX: &str = "fixed rule of the";
 
 /// Whether a record's `depth_rule` is the fixed rule of 0.7.0 and before (its depth is kept as it is).

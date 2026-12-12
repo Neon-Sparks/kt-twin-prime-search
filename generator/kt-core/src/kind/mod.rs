@@ -198,7 +198,7 @@ impl AnyKind {
     }
 
     /// The devices that take the kind's tests: the card for the kinds of K·2^m, for every kind of a base b (the
-    /// Fermat tests of each member, inside the card's bound) and, from 0.8.0, for the sparse and spiral kinds (the
+    /// Fermat tests of each member, inside the card's bound) and, from 1.0.0, for the sparse and spiral kinds (the
     /// powers of their tests on the card's general engine, the proofs on the processor).
     pub fn devices(&self) -> &'static [&'static str] {
         &["cpu", "gpu"]

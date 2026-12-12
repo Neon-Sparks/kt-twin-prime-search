@@ -1005,7 +1005,7 @@ impl Need {
 /// `t_test` on the processor; with a device's rate (tests per second) its wall seconds per test times the threads,
 /// since a removal saves 1 / rate of wall time and the sieve's stages, counted in thread-seconds, spread over all the
 /// threads (the sieve runs before the tests, so its wall time adds to the hunt's; the processor is not idle while
-/// the device tests, as `staged_loop` prepares and judges batches then). 0.8.0; before, 1 / rate, which valued a
+/// the device tests, as `staged_loop` prepares and judges batches then). 1.0.0; before, 1 / rate, which valued a
 /// removal at 1/threads of its worth.
 pub fn sieve_test_time(t_test: f64, device_rate: Option<f64>, threads: usize) -> f64 {
     match device_rate {
@@ -1543,7 +1543,7 @@ pub struct Session {
     pub card_tests: Option<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub card_to_processor: Option<u64>,
-    /// 0.8.0, hunts of the base, sparse and spiral families: what `--device auto` chose for this session, both rates
+    /// 1.0.0, hunts of the base, sparse and spiral families: what `--device auto` chose for this session, both rates
     /// and why ([`crate::autodevice::DeviceChoice`]). Absent for `--device cpu` and `gpu` and in older records.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub device_choice: Option<crate::autodevice::DeviceChoice>,
@@ -1572,7 +1572,7 @@ pub struct HuntRecord {
     pub sieve_seconds: f64,
     pub t_test: f64,
     pub t_test_samples: Vec<f64>,
-    /// 0.8.0: `t_test` was estimated from part of a test (one whole test on one thread would take longer than
+    /// 1.0.0: `t_test` was estimated from part of a test (one whole test on one thread would take longer than
     /// [`crate::autodevice::WHOLE_TEST_BUDGET_SECONDS`]), so `t_test_samples` is empty. Left out when false; older
     /// records read as false.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
@@ -1629,12 +1629,12 @@ pub struct HuntRecord {
     /// when the processor made it.
     #[serde(default)]
     pub device: Option<DeviceReport>,
-    /// 0.8.0: the test time, in thread-seconds, that `--depth auto` weighed a removal at when the tag was sieved (on a
+    /// 1.0.0: the test time, in thread-seconds, that `--depth auto` weighed a removal at when the tag was sieved (on a
     /// card its seconds per test times the threads; for the base family with the later members' tests added). Left
-    /// out for a fixed depth and in records made before 0.8.0.
+    /// out for a fixed depth and in records made before 1.0.0.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sieve_value: Option<f64>,
-    /// 0.8.0: what `--device auto` chose for the session that made the tag (hunts of the base, sparse and spiral
+    /// 1.0.0: what `--device auto` chose for the session that made the tag (hunts of the base, sparse and spiral
     /// families), as in its session. Absent for a tag made with `--device cpu` or `gpu` and in older records.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub device_choice: Option<crate::autodevice::DeviceChoice>,
@@ -3108,7 +3108,7 @@ fn hunt_locked(
             p.stage("sieving");
         }
         let mut stage = 0;
-        // 0.8.0: on a device, its seconds per test times the threads (see `sieve_test_time`).
+        // 1.0.0: on a device, its seconds per test times the threads (see `sieve_test_time`).
         let t_sieve = sieve_test_time(t_test, cfg.device_report.as_ref().map(|r| r.tests_per_second), cfg.threads);
         let stages = run_sieve(&plan, &mut sieve, &cfg.depth, cfg.threads, t_sieve, need, &mut |s| {
             stage += 1;
@@ -4333,9 +4333,9 @@ mod tests {
         assert_eq!(rep.depth, last.to_p);
     }
 
-    /// 0.8.0: the test time the depth rule of a K·2^m hunt weighs its stages against. On the processor the measured
+    /// 1.0.0: the test time the depth rule of a K·2^m hunt weighs its stages against. On the processor the measured
     /// single-thread time; on a card its wall seconds per test times the threads (the wall time a removal saves, in
-    /// the sieve's unit of thread-seconds spread over the threads). Until 0.8.0 the card's 1 / rate was used, a
+    /// the sieve's unit of thread-seconds spread over the threads). Until 1.0.0 the card's 1 / rate was used, a
     /// removal valued at 1/threads of its worth. A time cap then needs x·rate tests, as it should.
     #[test]
     fn card_test_time_is_weighted_by_the_threads() {
@@ -5667,7 +5667,7 @@ mod tests {
         assert!(rec.t_test_samples.is_empty(), "no test was timed: {:?}", rec.t_test_samples);
         assert!(rec.trial.is_none(), "no load trial ran");
         assert_eq!(rec.device, Some(report(50.0)));
-        // 0.8.0: the depth rule weighs a test on the device at its seconds per test times the threads (2 here).
+        // 1.0.0: the depth rule weighs a test on the device at its seconds per test times the threads (2 here).
         let t = 0.02 * 2.0;
         assert_eq!(rec.sieve_value, Some(t), "the record shows the weighted test time");
         let stages = &rec.sieve_stages;

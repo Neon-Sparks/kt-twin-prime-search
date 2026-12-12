@@ -119,7 +119,7 @@ fn hunts_find_what_gmp_finds() {
     assert_eq!(lines, 6, "rows with a probable prime on a line");
 }
 
-/// `--depth auto` (0.8.0, the cost rule from 2^16) and two fixed depths over a whole row find the same probable
+/// `--depth auto` (1.0.0, the cost rule from 2^16) and two fixed depths over a whole row find the same probable
 /// primes (proved and not proved): what GMP finds.
 #[test]
 fn whole_row_finds_at_any_depth() {
@@ -562,7 +562,7 @@ fn hunt_in(cfg: &HuntConfig, dev: Option<&GmpGeneral>) -> Result<HuntRecord> {
     crate::search::hunt_with(cfg, &AtomicBool::new(false), dev.map(|d| d as &dyn FermatDevice))
 }
 
-/// 0.8.0, `--device auto`: the choice handed in by `kt hunt` goes into the session and into the record of the tag it
+/// 1.0.0, `--device auto`: the choice handed in by `kt hunt` goes into the session and into the record of the tag it
 /// made, the card's (injected rates favour it) with the device, the processor's (rates favour it) without; a resume
 /// with another choice keeps the record's. The finds and "not proved" lines are those of the processor's hunt.
 #[test]
@@ -619,7 +619,7 @@ fn same_hunt(cpu: &HuntRecord, cpu_dir: &Path, dev: &HuntRecord, dev_dir: &Path,
     assert!(dev.gerbicz_failures + dev.fft_fallbacks <= handed, "{what}");
 }
 
-// 0.8.0: each spiral kind hunted with its probable-prime tests on a device (GMP behind the device's interface, in
+// 1.0.0: each spiral kind hunted with its probable-prime tests on a device (GMP behind the device's interface, in
 /// batches of 9) finds and proves what the processor does, with the same certificates, "not proved" lines and
 /// counts; the session names the device and its counts. A device that refuses numbers above a size or fails on some
 /// calls gives the same record, the rest counted as handed to the processor.
@@ -658,7 +658,7 @@ fn device_hunts_match_the_processor() {
     }
 }
 
-/// 0.8.0: a device that answers "probable prime" for a composite number stops the hunt with an error that says the
+/// 1.0.0: a device that answers "probable prime" for a composite number stops the hunt with an error that says the
 /// card and GMP disagree; nothing is recorded for it, neither a find nor a rejection. (A wrong "composite" for a
 /// prime is outside what the hunt can see: the Gerbicz-Li check on the device guards that answer.)
 #[test]
@@ -684,7 +684,7 @@ fn report() -> crate::device::DeviceReport {
     crate::device::DeviceReport { name: "gmp-general".into(), batch: 9, arith: String::new(), trial: Vec::new(), tests_per_second: 0.0 }
 }
 
-/// 0.8.0 review: a card whose calls fail (an error, or a short answer) is called no more after three failures in a
+/// 1.0.0 review: a card whose calls fail (an error, or a short answer) is called no more after three failures in a
 /// session; the record is the processor's, every test of the session handed to the processor. A short answer alone
 /// sends its numbers to the processor and the rest stay on the card.
 #[test]
@@ -709,7 +709,7 @@ fn three_card_errors_leave_the_card_for_the_session() {
     std::fs::remove_dir_all(&cpu_dir).ok();
 }
 
-/// 0.8.0 review: the card's counts are those of the candidates applied. A target of finds reached inside a batch of
+/// 1.0.0 review: the card's counts are those of the candidates applied. A target of finds reached inside a batch of
 /// 32 gives the counts and the position of a hunt in batches of 1, and its resume to the next find counts each test
 /// once.
 #[test]
@@ -737,7 +737,7 @@ fn counts_of_a_batch_cut_by_the_target() {
     assert_eq!(key(&two32), key(&two1));
 }
 
-/// 0.8.0 review: an answer with a failed check is counted as handed to the processor and the record is the
+/// 1.0.0 review: an answer with a failed check is counted as handed to the processor and the record is the
 /// processor's; three failed checks in a row stop the hunt by the rule of the K*2^m hunts.
 #[test]
 fn failed_checks_on_the_card() {
@@ -763,7 +763,7 @@ fn failed_checks_on_the_card() {
     std::fs::remove_dir_all(&cpu_dir).ok();
 }
 
-/// 0.8.0 review: a card hunt stopped inside (its test cap) and resumed on the card or on the processor, a processor's
+/// 1.0.0 review: a card hunt stopped inside (its test cap) and resumed on the card or on the processor, a processor's
 /// hunt resumed on the card, and a hunt stopped by a disagreement of the card resumed on the processor, give the
 /// record of the processor's hunt run straight through apart from the pinned fields; the record keeps the device the
 /// hunt was made on.

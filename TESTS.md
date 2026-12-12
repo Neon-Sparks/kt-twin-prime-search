@@ -3435,9 +3435,63 @@ stored records hold 24) records (roof 6,061, gm-norm 10,904, em-norm 8,079
   number of tests (commands 1, 3 and 5) the builds test different numbers (their survivors and shuffles differ), so
   the number of proofs of finds may differ, which is why prediction 1 and 3 leave the proofs out.
 
+### Result (12 Dec 2026)
+
+The build registered here as 0.8.0 was released as 1.0.0.
+
+Run on 12 Dec 2026 from 17:24 to 19:03 with `logs/t58_t60.py` (log `logs/t58.log`, figures
+`results/stage2/t58_summary.json`), the card free and the processor otherwise idle. Old build `kt 0.7.0`, new build
+the branch `v2` at commit `d1f2a10` (it still printed `kt 0.7.0`). All 48 runs ended with exit 0. Medians of three.
+
+| Command | Depth, old / new | Survivors, old / new | Sieve s, old / new | Start-up s, old / new | Whole command s, old / new | new / old |
+|---|---|---|---|---|---|---|
+| 1 `cyclo-minus`, card, 40 tests | 8,136,790,481 / 2^23 | 44 / 62 | 106.06 / 0.23 | 20.84 / 0.35 | 255.01 / 4.06 (less proofs: 142.35 / 3.95) | 0.016 (0.028) |
+| 2 `cyclo`, card, 40 tests, depth 4,000,000 | same | 94 / 94 | 0.07 / 0.07 | 34.98 / 0.39 | 65.47 / 2.78 | 0.042 |
+| 3 `cyclo-minus`, processor, 40 tests | 8,136,790,481 / 2^25 | 44 / 60 | 109.40 / 0.55 | 7.53 / 0.75 | 245.11 / 57.09 (less proofs: 132.59 / 19.92) | 0.23 (0.15) |
+| 4 `gfermat` control, whole range | 419,430,400 / 2^31 | 842 / 779 | 0.03 / 0.24 | 0.20 / 0.24 | 14.21 / 11.19 | 0.79 |
+| 4 `roof` control, whole range | 235,929,600 / 2^26 | 551 / 582 | 0.20 / 0.09 | 0.12 / 0.14 | 4.14 / 4.65 | 1.12 |
+| 4 `gmult` control, whole range | 104,857,600 / 2^22 | 298 / 379 | 0.34 / 0.08 | 0.05 / 0.06 | 2.13 / 2.13 | 1.00 |
+| 5 K·2^m ± 1 twins, 5,000 digits, card, 300 tests | 2^37 / 2^40 | 1,266,025 / 1,083,325 (seed 1) | 130.82 / 700.73 | 2.05 / 2.05 | 136.03 / 705.57 | 5.19 |
+| 6 `cyclo-minus`, card, whole range of 100 b | 8,136,790,481 / 2^19 | 9 / 21 | 79.22 / 0.07 | 20.09 / 0.41 | 117.07 / 3.70 | 0.032 |
+
+- **Prediction 1 (command 1): held.** Depth 2^23; the sieve 0.23 s against 106.06 s; the whole command less the
+  proofs of finds 3.95 s against 142.35 s, 97% lower.
+- **Prediction 2 (command 2): held.** Start-up 0.39 s (0.7.0: 34.98 s; its three runs 34.98, 19.66, 35.06); the 40
+  tests 2.15 s against 30.19 s (0.07 of it); the whole command 2.78 s against 65.47 s.
+- **Prediction 3 (command 3): held.** Depth 2^25, below 0.7.0's; the whole command less the proofs 19.92 s against
+  132.59 s.
+- **Prediction 4 (controls): failed in one point.** The finds are the same set on both builds in all nine pairs of
+  runs (`gmult`: three primes per run; `roof`: eight). Times: `gfermat` 21% lower, `gmult` 0.3% higher, **`roof`
+  12.2% higher** (4.65 s against 4.14 s; the limit was 5%). Read from the log: the new rule stopped at 2^26 where
+  the fixed rule gave 235,929,600, and left 582 survivors against 551. It weighed a test at the time of one test on
+  one idle thread (0.0331 thread-seconds), while in the hunt, on 12 threads at once, a test cost about 0.080
+  thread-seconds (3.90 s × 12 / 582); the sieve's stages are timed on all threads, so the two sides of the rule are
+  not in the same unit and the rule stops early on the processor. Also about 0.5 s of the new build's command lies
+  outside its sieve stages, start-up and tests (0.7.0: under 0.1 s); not looked into. Open; not changed for this
+  release.
+- **Prediction 5 (command 5): failed in its second part.** The depth is three stages deeper (2^40 against 2^37), as
+  predicted; the whole command took 705.57 s against 136.03 s, 5.19 times as long, where the prediction allowed 5%
+  more. The prediction was wrong, and it shows a gap of the product: a run capped at 300 tests is nearly all sieve
+  on both builds, and the rule of K·2^m ± 1 does not weigh `--max-tests` (the rule of the newer kinds does), so a
+  deeper sieve of the whole window can only lengthen such a run. For the whole window the deeper sieve is
+  consistent with the rule: the three further stages removed about 182,700 candidates in about 570 s, 3.1 ms each,
+  against 4.1 ms for a test on the card (243.5 tests a second in its trial). Open: `--max-tests` in the depth rule
+  of K·2^m ± 1; until then a short capped run of these kinds should be given a `--depth`.
+- **Prediction 6 (command 6): held.** No find on either build (the same, empty set); 3.70 s against 117.07 s.
+- **Prediction 7: held.** Every find of every run was proven and its certificate passed `kt recheck`.
+- **Capped runs and their finds.** In commands 1 and 3 the builds test different numbers, as the registration says:
+  0.7.0 left 44 survivors and tested 40 of them, so every run met the prime at b = 20,165; the new build left 62
+  (card) and 60 (processor) and tested 40, and met it in 1 of 3 and 2 of 3 runs. Checked afterwards, outside the
+  test: the new build run over the whole range (no cap) finds and proves 20165^2048 − 20165^1024 − 1 on the card
+  with seeds 1 and 2 (62 tests) and on the processor with seed 2 (58 tests at depth 2^26, deeper without the cap).
+- **Biggest prime of the batch:** 20165^2048 − 20165^1024 − 1 (8,816 digits), a number known from earlier trial
+  hunts.
+- **Oddity:** for `gmult` the proofs timed afterwards with `kt prove` (2.2 s for three finds) took longer than the
+  whole hunt (2.1 s), which proves on its threads; the "less proofs" figure is therefore not given for it.
+
 ## T59: where the card overtakes the processor for the newer kinds, and whether `--device auto` takes the faster
 
-- **Registered:** 12 Dec 2026, before any of its runs. Not run yet. Build: the branch `v2` with `--device auto` for the
+- **Registered:** 12 Dec 2026, before any of its runs. Build: the branch `v2` with `--device auto` for the
   eleven newer kinds (`generator/kt-core/src/autodevice.rs`, `generator/kt-cli/src/auto.rs`), built with
   `cargo build --release`. Rough, unregistered figures seen while building (a sparse hunt at about 300 to 390 digits:
   the card a few tens of tests per second, the processor some hundreds on 12 threads, the card shared with other
@@ -3488,6 +3542,63 @@ stored records hold 24) records (roof 6,061, gm-norm 10,904, em-norm 8,079
   instead of fixing a size); a hunt's time to a find (fixed numbers of tests are compared); the card shared with
   other work.
 
+### Result (12 Dec 2026)
+
+Run on 12 Dec 2026 from 19:03 to 20:41 with `logs/t58_t60.py` (log `logs/t59.log`, figures
+`results/stage2/t59_summary.json`), the card free and the processor otherwise idle; the branch `v2` at commit
+`d1f2a10`. 108 runs (12 rungs, three devices, three seeds), all with exit 0; no rung was halved. Rates are first
+tests per second of the record's test time, medians of three; the test time holds the proofs of a run's finds, on
+either device.
+
+| Rung | Tests | Processor | Card | Card / processor | Faster | `auto` took | Card's trial, tests/s | Processor's measured rate, tests/s | `auto` wall / forced wall, s |
+|---|---|---|---|---|---|---|---|---|---|
+| `gfermat` n = 11, b 2,000 to 6,000 (6,761 to 7,738 digits) | 480 | 6.346 | 18.76 | 2.96 | card | card | 30.1 to 30.9 | 16.3 | 37.35 / 26.34 (+41.8%) |
+| `gfermat` n = 11, b 70,000 to 74,000 (9,924 to 9,973 digits) | 120 | 4.78 | 35.94 | 7.52 | card | card | 29.1 | 11.2 | 13.64 / 3.92 (+247.9%) |
+| `roof` 300 digits | 2400 | 2919 | 29.78 | 0.01 | processor | processor | – | 1.95e+04 to 2.06e+04 | 1.09 / 0.92 (+18.1%) |
+| `roof` 1,000 digits | 2400 | 458.3 | 23.83 | 0.05 | processor | processor | – | 1.01e+03 to 1.02e+03 | 5.78 / 5.36 (+7.8%) |
+| `roof` 2,000 digits | 2400 | 68.6 | 23.89 | 0.35 | processor | processor | 58 to 67.3 | 82.2 to 82.9 | 34.12 / 35.28 (-3.3%) |
+| `roof` 5,000 digits | 480 | 6.26 | 10.23 | 1.63 | card | card | 15.4 to 32.4 | 7.3 to 7.49 | 57.01 / 56.13 (+1.6%) |
+| `roof` 10,000 digits | 120 | 1.094 | 5.753 | 5.26 | card | card | 12.8 to 15.6 | 1.27 to 1.33 | 37.79 / 36.61 (+3.2%) |
+| `gspiral` 300 digits | 2400 | 1157 | 35.82 | 0.03 | processor | processor | – | 2.08e+04 to 2.11e+04 | 2.09 / 1.93 (+8.3%) |
+| `gspiral` 1,000 digits | 2400 | 215.4 | 30.96 | 0.14 | processor | processor | – | 970 to 1.03e+03 | 11.39 / 11.28 (+1.0%) |
+| `gspiral` 2,000 digits | 2400 | 46.21 | 23.62 | 0.51 | processor | card | 111 to 120 | 71.8 to 83.6 | 101.82 / 102.87 (-1.0%) |
+| `gspiral` 5,000 digits | 480 | 3.997 | 5.581 | 1.40 | card | card | 49.2 to 52.1 | 7.46 to 7.55 | 95.68 / 91.89 (+4.1%) |
+| `gspiral` 10,000 digits | 120 | 1.091 | 13.06 | 11.97 | card | card | 20.9 to 21.3 | 1.28 to 1.34 | 25.90 / 10.79 (+140.1%) |
+
+- **Prediction 1 (300 digits): held.** The processor makes 98 times the card's rate for `roof` and 32 times for
+  `gspiral`.
+- **Prediction 2 (10,000 digits): held.** The card makes 7.5 times the processor's rate for `gfermat` (its second
+  range) and 5.3 times for `roof`; for `gspiral` 12.0 times.
+- **Crossing sizes on this PC:** `roof` and `gspiral` both cross between 2,000 and 5,000 digits (card over
+  processor 0.35 and 0.51 at 2,000 digits, 1.63 and 1.40 at 5,000); `gfermat` at n = 11 is already 3.0 times faster
+  on the card at 6,761 to 7,738 digits.
+- **Prediction 3 (`auto` takes the faster): failed at one rung of twelve.** At `gspiral` 2,000 digits all three
+  `auto` runs took the card, which made 23.6 tests a second in the hunt against the processor's 46.2: the card's
+  trial gave 111 to 120 tests a second, the processor's measurement 72 to 84. At the other eleven rungs `auto` took
+  the faster device (at four of them by the rule for hunts too short to try the card).
+- **Found by this test: the card's trial overstates what the card makes in a hunt of these kinds.** Trial against
+  hunt, tests a second: `roof` 58 to 67 against 23.9 at 2,000 digits, 15 to 32 against 10.2 at 5,000, 13 to 16
+  against 5.8 at 10,000; `gspiral` 111 to 120 against 23.6 at 2,000, 49 to 52 against 5.6 at 5,000 (two or three
+  proofs of finds are in the hunt's time there), 21 against 13.1 at 10,000; `gfermat` 30 against 18.8 and 29
+  against 35.9. On the forced card runs `roof` made 30, 24 and 24 tests a second at 300, 1,000 and 2,000 digits and
+  `gspiral` 36, 31 and 24: nearly flat in size, so something other than the arithmetic bounds a card hunt of these
+  kinds at small sizes. Not looked into yet. The trial of one rung also varies between runs (`roof` 5,000 digits:
+  32.4, 15.4, 29.2). The processor's measured rate is nearer its hunt (82 against 69 at `roof` 2,000 digits; 1.27
+  to 1.33 against 1.09 at 10,000). Open: why the hunt is slower than the trial on the card, and a trial that
+  measures what the hunt makes.
+- **Prediction 4 (same finds): held.** In all 36 triples of runs (one seed, one rung) the processor's, the card's
+  and `auto`'s run found the same set of numbers.
+- **Prediction 5 (cost of the comparison): failed at six rungs of twelve.** `auto`'s wall time was above the forced
+  run's by more than 5% at `gfermat` (37.4 s against 26.3 s and 13.6 s against 3.9 s), `roof` 300 and 1,000 digits
+  (0.17 s and 0.42 s more), `gspiral` 300 digits (0.16 s more) and `gspiral` 10,000 digits (25.9 s against 10.8 s).
+  The comparison costs a fixed 0.2 to 15 s, which is more than 5% of hunts this short; the prediction did not allow
+  for that. At the six longer rungs it was within 5%.
+- **Prediction 6: held.** Every find of every run (2,295 over the 108 runs, the same primes found again by each
+  device) was proven and its certificate passed `kt recheck`. No failed check of the squarings and no number sent
+  from the card to the processor in any run.
+- **Biggest prime of the batch:** 4650^2048 + 1 (7,511 digits; `gfermat`, seeds 1 and 3, found by all three
+  devices); also 2558^2048 + 1 (6,979 digits), and at 5,000 digits seven numbers of `roof` and three of `gspiral`.
+
 ## T60: the time to prove a number of a base kind with the certificate's re-check on threads (0.7.0 against 0.8.0)
 
 - **Registered:** 12 Dec 2026, before any of its runs. Old build: the published `kt 0.7.0`. New build: the branch
@@ -3509,3 +3620,21 @@ stored records hold 24) records (roof 6,061, gm-norm 10,904, em-norm 8,079
 - **Failure:** any prediction not met. Prediction 1 failing is a fault of the product.
 - **What it does not show:** other kinds or sizes; the spiral kinds' proofs (another method); hunts, where a proof
   shares the threads with tests; machines with other numbers of cores.
+
+### Result (12 Dec 2026)
+
+Run on 12 Dec 2026 from 16:19 to 17:24 with `logs/t58_t60.py` (log `logs/t60.log`, figures
+`results/stage2/t60_summary.json`), the processor otherwise idle; old build `kt 0.7.0`, new build the branch `v2` at
+commit `d1f2a10`.
+
+| Number | Digits | `kt prove`, 0.7.0 (three runs; median) | `kt prove`, new (three runs; median) | new / old | `kt recheck`, new build | Separate checker |
+|---|---|---|---|---|---|---|
+| 20165^2048 − 20165^1024 − 1 | 8,816 | 112.83, 113.44, 112.71; 112.83 s | 41.64, 41.83, 41.96; 41.83 s | 0.37 | 19.0 s | about 197 s |
+| 61932^2048 − 61932^1024 − 1 | 9,814 | 132.55, 132.45, 132.44; 132.45 s | 39.95, 39.86, 40.10; 39.95 s | 0.30 | 25.7 s | about 250 s |
+
+- **Prediction 1: held.** All twelve runs gave "prime, proven"; every certificate passed `kt recheck` and
+  `software/recheck_cert.py`.
+- **Prediction 2: held.** The new build's median is 63% below 0.7.0's at 8,816 digits and 70% below at 9,814
+  digits (2.7 and 3.3 times as fast).
+- **Biggest prime of the batch:** 61932^2048 − 61932^1024 − 1 (9,814 digits), a number known from earlier trial
+  hunts, proved again twelve times.

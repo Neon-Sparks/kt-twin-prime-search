@@ -1,6 +1,6 @@
-# kt user guide (version 0.7.0)
+# kt user guide (version 1.0.0)
 
-This guide is for someone who has never used `kt`. It matches version 0.7.0. Type `kt --version` to see which
+This guide is for someone who has never used `kt`. It matches version 1.0.0. Type `kt --version` to see which
 version you have.
 
 Contents: [What it does](#what-kt-does-and-what-it-does-not) ·
@@ -60,7 +60,7 @@ What it does not do:
   otherwise.
 - It does not promise a find. Large primes of these kinds are rare. At large sizes a search on one PC is
   expected to take years (see [Choosing a size](#choosing-a-size-and-what-to-expect)).
-- Version 0.7.0 is a pre-release. It is checked and tested, but it is still being developed.
+- Version 1.0.0 is the first full release. It is checked and tested, and it is still being developed.
 
 ## Install
 
@@ -74,7 +74,7 @@ more slowly.
 
 ### Windows
 
-**With the installer** (`kt-0.7.0-windows-x86_64-setup.exe`):
+**With the installer** (`kt-1.0.0-windows-x86_64-setup.exe`):
 
 1. Run the installer. It does not need administrator rights. It installs for your user only, into
    `%LOCALAPPDATA%\Programs\kt`.
@@ -95,21 +95,21 @@ people who write their own front end), `CHANGELOG.md`, the licence (`LICENSE.txt
 To remove `kt`: Windows Settings → Apps, or the Start-menu entry "Uninstall kt". The uninstaller also takes
 `kt` off your PATH. It does not delete `kt-results`: your records and certificates stay.
 
-**Without the installer** (`kt-0.7.0-windows-x86_64.zip`): unpack the zip anywhere and run `kt.exe` from that
+**Without the installer** (`kt-1.0.0-windows-x86_64.zip`): unpack the zip anywhere and run `kt.exe` from that
 folder (`kt gui` for the window). Nothing is written to the registry, and nothing is added to the PATH.
 
 Windows may warn that the installer or `kt.exe` comes from an unknown publisher, because the files are not
 signed. Check the file's SHA-256 first if you want to be sure it is the published file:
-`certutil -hashfile kt-0.7.0-windows-x86_64-setup.exe SHA256`, and compare with the SHA-256 file.
+`certutil -hashfile kt-1.0.0-windows-x86_64-setup.exe SHA256`, and compare with the SHA-256 file.
 
 ### Linux
 
-Download `kt-0.7.0-linux-x86_64.tar.gz`, check it with `sha256sum -c kt-0.7.0-SHA256SUMS.txt
+Download `kt-1.0.0-linux-x86_64.tar.gz`, check it with `sha256sum -c kt-1.0.0-SHA256SUMS.txt
 --ignore-missing`, then:
 
 ```
-tar -xzf kt-0.7.0-linux-x86_64.tar.gz
-cd kt-0.7.0-linux-x86_64
+tar -xzf kt-1.0.0-linux-x86_64.tar.gz
+cd kt-1.0.0-linux-x86_64
 install -D -m 755 kt ~/.local/bin/kt   # makes the folder if needed
 kt --version
 ```
@@ -217,6 +217,11 @@ the card cannot run the hunt or the processor is measurably faster for it:
    in the trial, else estimated from part of a test). The card is taken when it makes at least 90% of the
    processor's tests per second, so a tie or a small difference goes to the card; else the processor. A card that
    fails its check gives the processor.
+
+The measurement costs time at the start of a new hunt: 0.2 to 15 seconds in the recorded test T59, which is a large
+share of a hunt of a minute and nothing of a long one. In that test the card's trial gave a higher rate than the
+card then made in the hunt (for the sparse and spiral kinds 1.6 to 9 times higher), so close to the size where the
+two devices are equal `auto` can take the card when the processor would be faster; it did so at one size of twelve.
 
 One line says the choice, both rates and why (`--device auto: the hunt runs on the graphics card …: …` or
 `--device auto: …; the hunt runs on the processor`); the `device` event has the rates
@@ -435,7 +440,7 @@ answer or its check fails. It takes levels n from 11 to 23 and the b in the tabl
 `kt hunt record --kind gfermat --n 12 --b-lo 100000 --b-hi 101000 --device gpu`); a hunt whose range the card does
 not take is refused with the reason. A b of the range above the limit, and any test whose check fails, is tested
 on the processor. Before the hunt the card's test is compared with GMP for 64 steps at the hunt's n and b, and a
-short batch trial picks how many numbers it tests at once. From 0.8.0 the trial tries no batch larger than the
+short batch trial picks how many numbers it tests at once. From 1.0.0 the trial tries no batch larger than the
 tests the hunt can make (the range's b, `--max-tests`, and with a target of finds a generous estimate of the tests
 it needs), and each of its rows lasts about a hundredth of the card's predicted time for those tests (between
 0.05 s and 1 s); the hunt takes its test time from the trial instead of testing a batch of b first; and a batch
@@ -443,7 +448,7 @@ the hunt fills only in part (the last one, or one cut by `--max-tests`) runs on 
 hold it, instead of every lane of the batch (a few fixed counts, so the card builds kernels for few sizes). Without a trial the test time comes from a small group of tests timed after its kernels are built. The proofs are the same as on the processor, and
 the record and certificates are the same apart from times and the device; the record's `settings.reduce_resolved`
 says `card` when the card made a test in the last run, and each session counts the tests the card made
-(`card_tests`, every number's) and those it handed to the processor (`card_to_processor`). From 0.8.0 failed checks of the card
+(`card_tests`, every number's) and those it handed to the processor (`card_to_processor`). From 1.0.0 failed checks of the card
 stop the hunt as for the kinds of K·2^m ± 1: three numbers in a row, or ten in a session.
 
 | n | every number: b up to | two-prime arithmetic (two transforms, not three) up to (b^(2^n) + 1 / the +1 cyclotomic number / the −1 cyclotomic number) |
@@ -837,11 +842,11 @@ How the hunt runs (both modes):
 | `--twins` *n* | For kind twin (and cyclo): the same as `--finds`. At least 1. | as `--finds` |
 | `--primes` *n* | For the kinds of single primes (riesel, proth, gfermat, cyclo-plus, cyclo-minus, roof, gm-norm, em-norm and the four spiral kinds): the same as `--finds`. | as `--finds` |
 | `--minutes M` | Stop after M minutes of this session, counted from its start; a new tag's timing and sieve are included. A begun batch is finished first; on the card from 200,000 digits it is saved at its next passed check instead. | none |
-| `--max-tests` *n* | Stop after exactly this many tests of the first number of each group, in total (for twins the −1 tests). The tests of the other numbers are not counted. | none |
+| `--max-tests` *n* | Stop after exactly this many tests of the first number of each group, in total (for twins the −1 tests). The tests of the other numbers are not counted. For K·2^m ± 1, `--depth auto` does not weigh this cap and sieves as for the whole window (706 s before 300 tests at 5,000 digits on the card in T58): give a short capped run of these kinds a `--depth`. | none |
 | `--device auto`, `cpu` or `gpu` | Where the tests of the first number run. The proofs run on the processor; so do the tests of the other numbers, except for the powers of a base. **auto**: the graphics card where one is found, the hunt is one it can run, it passes its check and it makes more tests per second in its batch trial than the processor in its load trial; otherwise the processor, and one line says why. The two are compared only where the processor's load trial runs; where it does not (for example with `--threads` or `KT_SIMD` set), auto takes the card. **cpu**: the processor. **gpu**: the card `--card` names, for record hunts in the checked order inside the card's table (5,000 to about 75.7 million digits, K below 2^47); no card, or a failed check, is an error. The device may change when a tag is resumed. `gfermat`, `cyclo-plus`, `cyclo-minus` and `cyclo`: gpu runs the Fermat tests of their numbers on the card at n = 11 to 23 inside its limits on b ([the card's test for the powers of a base](#the-cards-test-for-the-powers-of-a-base)). The sparse and spiral kinds: gpu runs the powers of their tests on the card, on a path made for the form where its proved bound allows and on the general engine otherwise ([the graphics card](#the-graphics-card)), refused when the window has a number above its largest one, when the window has no number for the card to test, or when the card fails its check against GMP before the hunt. For these eleven kinds auto measures the processor (one test on each of the hunt's threads at once) and the card's short trial and takes the faster, the card when it makes at least 90% of the processor's rate; a resumed tag keeps the device of its last session ([`--device auto` for the newer kinds](#--device-auto-for-the-newer-kinds)). | auto |
 | `--card N` | With `--device gpu` or `auto`: the card's number in `kt devices`. A number with no card is an error. | 0 |
 | `--threads T` | Worker threads. Setting it switches the load trial off. | all logical processors |
-| `--depth` *n* or `auto` | Sieve bound. For K·2^m ± 1, `auto` stops when sieving costs more than testing, at most 2^40. For the other three families `auto` (from 0.8.0) sieves to 2^16, then doubles the bound stage by stage while a stage's predicted cost per removed candidate is below the time of a test (on the card its seconds per test times the threads), weighted by the share of the survivors the hunt will test (less with a target of finds, `--max-tests` or `--minutes`); it also stops where the sieve would pass half the predicted time of the tests, and at 2^62. Each stage's line and a line `cost rule: ...` say why the sieve went on or stopped. Every later window is sieved to the first window's depth. A hunt begun before 0.8.0 keeps the depth of the fixed rule it was begun with (2^20 × (D/100)², kept between 2^20 and 2^62). A bound you give is refused above 2^62 for these families: the arithmetic of the sieve needs primes below 2^63. At the deepest bound, 2^62, the sieve's shared list of primes takes about 150 MB, plus 8 MB for each thread. | auto |
+| `--depth` *n* or `auto` | Sieve bound. For K·2^m ± 1, `auto` stops when sieving costs more than testing, at most 2^40. For the other three families `auto` (from 1.0.0) sieves to 2^16, then doubles the bound stage by stage while a stage's predicted cost per removed candidate is below the time of a test (on the card its seconds per test times the threads), weighted by the share of the survivors the hunt will test (less with a target of finds, `--max-tests` or `--minutes`); it also stops where the sieve would pass half the predicted time of the tests, and at 2^62. Each stage's line and a line `cost rule: ...` say why the sieve went on or stopped. Every later window is sieved to the first window's depth. A hunt begun before 1.0.0 keeps the depth of the fixed rule it was begun with (2^20 × (D/100)², kept between 2^20 and 2^62). A bound you give is refused above 2^62 for these families: the arithmetic of the sieve needs primes below 2^63. At the deepest bound, 2^62, the sieve's shared list of primes takes about 150 MB, plus 8 MB for each thread. | auto |
 | `--batch N` | Candidates per batch. | about 10 s of work, between the threads and 4096 |
 | `--reduce M` | The arithmetic: `special` (GMP squaring with the form's own reduction), `generic` (GMP), `fft` (own transform, one number per thread), `vfft` (own transform, 8 numbers per thread with AVX-512, 4 with AVX2) or `auto` (chosen once for a new tag; stored, and a resumed tag must use the same). Powers of a base: `generic` (GMP), `vfft` (the program's own checked test where it takes n and b, else GMP) or `auto` (the faster of the two, timed at the start of each run); the record's `reduce_resolved` and `chain` say what the last run used (`vfft` and `checked`, or `generic` and `gmp`), and a resumed tag may use another. roof, gm-norm, em-norm and the spiral kinds always use GMP. | auto |
 | `--chain C` | The order of the tests: `plain` (twins only: the LLR test on the −1 side, with spot checks for fft and vfft), `checked` (vfft or the card: first a Fermat test whose every squaring is covered by the Gerbicz check, then the LLR or Proth test only for probable primes) or `auto` (the stored order of an existing tag; for a new twin tag checked with vfft and plain otherwise; the other kinds always checked). Stored; a resumed tag must use the same. | auto |
@@ -1375,9 +1380,12 @@ AVX-512, or AVX2 with FMA.
   memory, or this guide inside it; [The window](#the-window) lists what is missing.
 - **The eleven newer kinds** (powers of a base, roof, gm-norm, em-norm and the four spiral kinds) run on the
   processor, or with `--device gpu` their tests on the graphics card (for the powers of a base at n = 11 to 23).
-  From 0.8.0 `--device auto` chooses between the two for each hunt by a short measurement; the size at which the
-  card overtakes the processor has not been measured in a recorded test (registered as T59). Their speed has not been measured in a recorded test, and they have been run at small sizes
-  only. From 0.8.0 their sieve depth comes from the measured cost of a test, as for K·2^m ± 1, and `kt estimate`
+  From 1.0.0 `--device auto` chooses between the two for each hunt by a short measurement. In the one recorded
+  test of it (T59, one PC, 300 to 10,000 digits) the card overtook the processor between 2,000 and 5,000 digits for
+  `roof` and `gspiral`, and `auto` took the faster device at eleven of twelve sizes; at `gspiral` of 2,000 digits it
+  took the card, which was half as fast in the hunt, because the card's short trial overstates what the card makes
+  in a hunt of these kinds. Near that size `--device cpu` or `--device gpu` can be given. Their speed above 10,000
+  digits has not been measured in a recorded test. From 1.0.0 their sieve depth comes from the measured cost of a test, as for K·2^m ± 1, and `kt estimate`
   (without `--depth`) runs the hunt's own first sieve and cost rule with the test time from its rate (threads /
   rate, given or measured), so it sieves for as long as that hunt would; its `depth_rule` says so. With `--no-trial`
   and no `--rate` there is no test time, and the estimate takes the fixed rule of 0.7.0 (2^20 × (D/100)²) and says
@@ -1413,7 +1421,7 @@ certificate. Please report failed checks and other problems there too, with the 
 
 ## Versions and updates
 
-- `kt --version` prints the version. Certificates name the version that wrote them (`program = kt 0.7.0`). The
+- `kt --version` prints the version. Certificates name the version that wrote them (`program = kt 1.0.0`). The
   window shows it on its Help screen.
 - What changed in each version is in `CHANGELOG.md` and on the Releases page.
 - Versions 0.x are pre-releases.

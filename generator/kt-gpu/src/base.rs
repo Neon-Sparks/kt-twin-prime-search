@@ -674,7 +674,7 @@ impl BaseDevice for BaseCardDevice {
 pub const PART_LANES: [usize; 3] = [1, 8, 64];
 
 /// The lanes of the card's chain for `count` numbers in a device whose batch is `batch`: the least of
-/// [`PART_LANES`] that holds them and is below the batch, else the batch. Until 0.8.0 a part-filled batch had every
+/// [`PART_LANES`] that holds them and is below the batch, else the batch. Until 1.0.0 a part-filled batch had every
 /// lane of the batch (copies of its first b), so 40 numbers in a batch of 1024 cost as much as 1024. The lane count
 /// is built into the kernels, so a few fixed counts keep the kernels a hunt builds to a few (at most four per batch),
 /// whatever remainders its shuffled windows leave.
@@ -764,7 +764,7 @@ pub fn check_at(card: &mut Card, member: BaseMember, b0: u64, n: u32, steps: u64
 }
 
 /// The batch trial of the base family at the hunt's member, n and first b (`b0`): the arithmetic's batch, its half
-/// and its double (those the card's memory holds; 0.8.0: none above `most`, the most numbers the hunt can test, see
+/// and its double (those the card's memory holds; 1.0.0: none above `most`, the most numbers the hunt can test, see
 /// [`trial_sizes`]), each stepping after a warm-up from random residues for [`row_seconds`] (at most `secs`, in
 /// proportion to the hunt's tests); then two lanes of each against GMP. The fastest batch is taken; tests per second
 /// are its steps per second over the exponent's bits, times [`WHOLE_TEST_FACTOR`].
@@ -836,7 +836,7 @@ pub fn base_trial(card: &mut Card, member: BaseMember, b0: u64, n: u32, secs: f6
 mod tests {
     use super::*;
 
-    /// A part-filled batch gets the least of a few fixed lane counts that holds it, not the whole batch (0.8.0); one
+    /// A part-filled batch gets the least of a few fixed lane counts that holds it, not the whole batch (1.0.0); one
     /// number one lane.
     #[test]
     fn a_part_batch_has_its_own_lanes() {

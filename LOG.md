@@ -1358,3 +1358,43 @@ records hold 24) hunts with given ranges, each used up: 201 finds (212 members),
 - **Not measured, choices:** the 2 s line; the 0.85 share of a card test's time taken as its squarings, used for
   every path. Three of the new card tests were seen failing only as a compile error.
 - **Still open:** T58, T59 and T60 (registered, not run); the 0.8.0 pre-release.
+
+### 12 Dec 2026 (evening): T58, T59 and T60 run; released as 1.0.0
+
+- **The author's decision (12 Dec 2026):** the build prepared as 0.8.0 is published as release 1.0.0, a full
+  release, merged into `main`; the steps after it are numbered 1.1, 1.2 and so on; work then waits for his word.
+  Entries above and `TESTS.md` say 0.8.0 where they mean this version.
+- **T60 (proof time): both predictions held.** `kt prove` of a `cyclo-minus` prime: 112.8 s to 41.8 s at 8,816
+  digits and 132.4 s to 39.9 s at 9,814 digits (2.7 and 3.3 times as fast); every certificate passed both checkers.
+- **T58 (cost rule and quick start): five predictions held, two failed.** Held: a 40-test card hunt of
+  `cyclo-minus` 255 s to 4 s (sieve 106 s to 0.2 s, start-up 21 s to 0.4 s), a fixed-depth card hunt of `cyclo`
+  65 s to 2.8 s, the same hunt on the processor 245 s to 57 s, a whole-range card control 117 s to 3.7 s, all finds
+  proven and re-checked, the same finds over whole ranges. Failed: (a) the `roof` control is 12% slower (4.65 s
+  against 4.14 s): on the processor the rule weighs a test at its time on one idle thread (0.033 thread-s) though
+  under 12 threads it costs about 0.080, so the sieve stops a stage or two early, and about 0.5 s of the command is
+  outside sieve, start-up and tests; (b) a K·2^m ± 1 card run capped at 300 tests took 706 s against 136 s: the
+  rule of these kinds does not weigh `--max-tests`, and the card's test now counts its threads, so the whole
+  window is sieved three stages deeper. For the whole window that depth is consistent (3.1 ms per removal against
+  4.1 ms per card test).
+- **T59 (card against processor, `--device auto`): four predictions held, two failed.** Held: the processor is far
+  ahead at 300 digits, the card at 10,000 (`gfermat` 7.5 times, `roof` 5.3, `gspiral` 12.0); the same finds from
+  processor, card and `auto` in all 36 comparisons; all 2,295 finds proven and re-checked; no failed check, no
+  number sent back to the processor. Crossing between 2,000 and 5,000 digits for `roof` and `gspiral`. Failed:
+  (a) `auto` took the card at `gspiral` 2,000 digits, where the card made 23.6 tests a second in the hunt against
+  the processor's 46.2 (the card's trial had said 111 to 120); (b) the comparison costs 0.2 to 15 s, over 5% of
+  the short hunts of the test at six rungs.
+- **Interesting, and the first thing for 1.1:** the card's trial gives 1.6 to 9 times the rate the card then makes
+  in a hunt of the sparse and spiral kinds, and the card's hunt rate is nearly flat from 300 to 2,000 digits (24 to
+  36 tests a second), so something other than the arithmetic holds a card hunt of these kinds back at small sizes.
+  If that is found, the card's crossing size moves down and its rate at 5,000 digits could rise severalfold.
+- **No fault of correctness in the 168 runs.** A check outside the tests, because capped runs of T58 met the prime
+  at b = 20,165 on some seeds only: the new build over the whole range finds and proves it on the card (seeds 1
+  and 2) and on the processor (seed 2).
+- **Biggest primes of the batches:** T60 61932^2048 − 61932^1024 − 1 (9,814 digits, known, proved again); T58
+  20165^2048 − 20165^1024 − 1 (8,816 digits, known); T59 4650^2048 + 1 (7,511 digits).
+- **Open for 1.1 (from these tests):** the card hunt's lost rate and a trial that measures the hunt; the processor's
+  test weighed under load in the cost rule; `--max-tests` in the depth rule of K·2^m ± 1; the cost of the
+  comparison on short hunts.
+- **Also today:** product and remainder trees looked at for the sieve, no gain for the forms' sieves
+  (`research/sieve_techniques.md` section 8); expected gains of the card tuning written down as estimates
+  (`research/stage2_novel_ideas.md`), algebraic factors for the tuple kinds dropped (no gain, known).
