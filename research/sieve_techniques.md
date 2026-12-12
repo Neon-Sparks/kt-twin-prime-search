@@ -575,3 +575,29 @@ kernels for a batch of 64, which the card driver then keeps) and 3.1 s on the ne
 review's changes (the first-stage slice, the survivors from the bits, the fixed lane counts); they are not
 measurements of the build as it now is. T58 is the recorded comparison.
 
+
+## 8. Looked at (12 Dec 2026): product and remainder trees for the small-prime sieve
+
+Asked by the author, from a suggestion made to him. Not built; nothing measured here.
+
+- **What.** For one large number N and many small primes, build the tree of products of the primes once, reduce N
+  modulo the root, then modulo each child down to the leaves; the leaves are N mod p for every p. A known technique
+  (Bernstein's remainder trees and batch GCD). It replaces one full-length division per prime by a few divisions of
+  falling length.
+- **Not in the program, and not needed by its sieves.** No sieve here forms N or divides it. Each takes one small
+  prime p and works in 64-bit arithmetic modulo p from the form: 2^m mod p and the K it removes for K·2^m ± 1; the
+  roots of b^(2^n) ≡ −1 (and the like) for the kinds of a base b; the admitted primes q = 4jp + 1 and a power of 2
+  or 3 modulo q for the sparse kinds; roots modulo p for the spiral kinds. The cost per prime does not grow with
+  the digits of N (only with the bits of the exponent), and one prime's work removes its multiples from the whole
+  window at once. A remainder tree works on one candidate at a time and its cost grows with the digits.
+- **The figures given with the suggestion** (not reproduced): 82 ms for one 1,000,000-digit number against the
+  78,497 odd primes below 10^6, about a microsecond per prime per candidate. They are a comparison with one GMP
+  division per prime. The program's sieves go to 2^36 and beyond (to 2^62 where the cost rule asks), where the
+  product of the primes is far larger than memory, per candidate.
+- **Where it could fit.** Only where a number has no form to work from: a general number given as digits, or a
+  cofactor left by a proof. Neither is on the plan. The earlier design note of the k·n² mode named batch GCD for
+  very large primes; it was not built because roots modulo p did the work.
+- **The second part of the suggestion** (small primes by a repeated pattern, medium primes segmented, large primes
+  in buckets) is the standard structure of a sieve of Eratosthenes over consecutive numbers: sections 2.5 and 2.10
+  above. It applies to the prime generator and to windows over consecutive K, not to the forms' root work.
+- **Verdict.** No gain for any of the twenty kinds. Kept here so it is not looked at twice.
